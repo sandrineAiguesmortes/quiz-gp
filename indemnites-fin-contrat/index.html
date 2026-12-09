@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM Séance 7 · Indemnités de fin de contrat et préavis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bienveillant, clair, pour apprenants en formation paie
+   IDEA: une fiche-question de révision qu'on retourne pour lire la réponse
+   PICTURE: la carte-question elle-même, grande, avec ses trois choix
+   COLOUR and TYPE: bleu doux et vert du logo, fond très clair ; Nunito Sans
+   LAYOUT: une colonne, une question à la fois, barre de progression en haut */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#121a24);--card:light-dark(#ffffff,#1b2633);--ink:light-dark(#1b2b4b,#e8eef6);
+--muted:light-dark(#5a6275,#a9b4c4);--blue:light-dark(#3e6a99,#8fb3dc);--blueSoft:light-dark(#e7f0f9,#22344a);
+--green:light-dark(#4e8a3e,#9fd08b);--greenSoft:light-dark(#eef7e7,#1f3324);--red:light-dark(#a3413a,#f0a39c);--redSoft:light-dark(#fbeceb,#3a2221);--line:light-dark(#d5e1ee,#2c3c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--blue)}
+header p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.bar{height:10px;border-radius:5px;background:var(--blueSoft);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(30,60,100,.45);border:1px solid var(--line)}
+.q{font-size:clamp(20px,3.6vw,25px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-weight:800}
+.opt.ok{background:var(--greenSoft);border-color:var(--green)}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.ko{background:var(--redSoft);border-color:var(--red)}
+.opt.ko b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--greenSoft)}.fb.bad{background:var(--redSoft)}
+.fb strong{display:block;margin-bottom:4px}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 22px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--green)}
+.result{text-align:center}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--blue);margin:10px 0}
+.result p{margin:0 0 8px}
+.recap{text-align:left;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.recap li{padding:10px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.recap li.k{background:var(--redSoft)}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QCM · Indemnités de fin de contrat et préavis</h1>
+    <p>Bloc 3 · Séance 7 · 20 questions, une seule bonne réponse par question.</p>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="meta"><span id="count"></span><span id="pts"></span></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Sources : Code du travail et <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F987">Service-public.fr</a>. Support de Sandrine Lefebvre, à jour décembre 2026.</footer>
+</div>
+<script>
+{
+const Q=[
+ {"q": "L'indemnité légale de licenciement concerne :", "o": ["le salarié en CDD arrivé à son terme", "le salarié qui démissionne", "le salarié en CDI licencié"], "a": 2, "e": "Service-public (F987) : elle est due au salarié en CDI licencié pour motif personnel, économique ou pour inaptitude."},
+ {"q": "Ancienneté minimale pour l'indemnité légale de licenciement :", "o": ["8 mois ininterrompus", "3 mois", "2 ans"], "a": 0, "e": "Art. L1234-9 et Service-public (F987) : au moins 8 mois d'ancienneté ininterrompus chez le même employeur."},
+ {"q": "Ces 8 mois d'ancienneté s'apprécient :", "o": ["à la date d'embauche", "à la date d'envoi de la lettre de licenciement", "à la date du solde de tout compte"], "a": 1, "e": "Service-public (F987) : l'ancienneté est appréciée à la date d'envoi de la lettre de licenciement."},
+ {"q": "Le salarié licencié pour faute grave :", "o": ["n'a pas droit à l'indemnité légale, sauf convention, contrat ou usage plus favorable", "a toujours droit à l'indemnité légale", "a droit à une indemnité doublée"], "a": 0, "e": "Service-public (F987) : en cas de faute grave ou lourde, l'indemnité légale n'est pas versée, sauf disposition plus favorable."},
+ {"q": "Montant légal jusqu'à 10 ans d'ancienneté :", "o": ["1/2 mois de salaire par année", "1/4 de mois de salaire par année", "1 mois de salaire par année"], "a": 1, "e": "Art. R1234-2 et Service-public (F987) : 1/4 de mois de salaire par année d'ancienneté jusqu'à 10 ans."},
+ {"q": "Au-delà de 10 ans d'ancienneté, le montant légal est de :", "o": ["1/4 de mois, sans changement", "1 mois par année", "1/3 de mois par année au-delà de 10 ans"], "a": 2, "e": "Art. R1234-2 : 1/4 de mois par année jusqu'à 10 ans, puis 1/3 de mois par année au-delà."},
+ {"q": "Le salaire de référence est :", "o": ["le plus favorable entre la moyenne des 12 derniers mois et celle des 3 derniers mois", "toujours le dernier salaire", "le SMIC"], "a": 0, "e": "Art. R1234-4 et Service-public (F987) : la formule la plus avantageuse pour le salarié."},
+ {"q": "Indemnité légale et indemnité conventionnelle de licenciement :", "o": ["elles se cumulent", "le salarié perçoit la plus favorable, sans cumul", "la légale s'applique toujours"], "a": 1, "e": "Service-public (F987) : les indemnités légale et conventionnelle ne se cumulent pas ; la plus élevée est versée."},
+ {"q": "Licenciement pour inaptitude d'origine professionnelle : l'indemnité spéciale est égale :", "o": ["à l'indemnité légale", "à la moitié de l'indemnité légale", "au double de l'indemnité légale, sauf convention plus favorable"], "a": 2, "e": "Art. L1226-14 : indemnité spéciale égale au double de l'indemnité légale, plus une indemnité égale au préavis."},
+ {"q": "Préavis légal de licenciement entre 6 mois et 2 ans d'ancienneté :", "o": ["1 mois", "8 jours", "3 mois"], "a": 0, "e": "Art. L1234-1 et Service-public (F2855) : 1 mois de 6 mois à 2 ans d'ancienneté."},
+ {"q": "Préavis légal de licenciement à partir de 2 ans d'ancienneté :", "o": ["1 mois", "2 mois", "6 mois"], "a": 1, "e": "Art. L1234-1 et Service-public (F2855) : 2 mois à partir de 2 ans d'ancienneté."},
+ {"q": "À la fin de son CDD, le salarié refuse un CDI pour un emploi similaire, à salaire équivalent :", "o": ["la prime de précarité est doublée", "la prime de précarité est due normalement", "la prime de précarité n'est pas due"], "a": 2, "e": "Art. L1243-10 : la prime n'est pas due si le salarié refuse un CDI pour le même emploi ou un emploi similaire, à rémunération au moins équivalente."},
+ {"q": "Le préavis de licenciement commence :", "o": ["à la première présentation de la lettre recommandée", "le lendemain de l'entretien préalable", "à la remise du solde de tout compte"], "a": 0, "e": "Service-public (F2855) : même si le salarié ne retire pas la lettre."},
+ {"q": "L'employeur dispense le salarié d'effectuer son préavis :", "o": ["il ne verse rien", "il réduit l'indemnité de licenciement", "il verse une indemnité compensatrice, sans perte de salaire ni d'avantages"], "a": 2, "e": "Art. L1234-5 : l'inexécution du préavis n'entraîne aucune diminution des salaires et avantages, congés payés compris."},
+ {"q": "Le salarié demande à ne pas faire son préavis et l'employeur accepte :", "o": ["l'employeur doit verser l'indemnité compensatrice", "l'employeur n'a pas à verser l'indemnité compensatrice de préavis", "le salarié doit payer une pénalité"], "a": 1, "e": "Service-public (F2855) : si l'employeur accepte la demande du salarié, il n'a pas à verser l'indemnité compensatrice."},
+ {"q": "Dans quel cas n'y a-t-il pas de préavis ?", "o": ["Licenciement pour faute grave", "Licenciement pour insuffisance professionnelle", "Licenciement économique sans CSP"], "a": 0, "e": "Service-public (F2855) : pas de préavis en cas de faute grave ou lourde, de CSP accepté, d'inaptitude ou de force majeure."},
+ {"q": "L'indemnité compensatrice de congés payés rémunère :", "o": ["les jours fériés de l'année", "les heures supplémentaires non payées", "les congés acquis et non pris à la date de rupture"], "a": 2, "e": "Art. L3141-28 : indemnité pour la fraction de congé dont le salarié n'a pas bénéficié."},
+ {"q": "Le salarié licencié pour faute lourde a-t-il droit à l'ICCP ?", "o": ["Non, jamais", "Oui, quel que soit le motif de la rupture", "Seulement s'il a plus de 2 ans d'ancienneté"], "a": 1, "e": "Art. L3141-28 : l'indemnité est due que la rupture résulte du fait du salarié ou de l'employeur, y compris en cas de faute lourde."},
+ {"q": "L'indemnité de congés payés est calculée :", "o": ["selon la règle du dixième ou du maintien de salaire, la plus favorable", "toujours selon le maintien de salaire", "selon un forfait fixé par l'employeur"], "a": 0, "e": "Art. L3141-24 : 1/10 de la rémunération brute de la période de référence, sans pouvoir être inférieure au salaire maintenu."},
+ {"q": "Taux légal de la prime de précarité (indemnité de fin de CDD) :", "o": ["5 % du dernier salaire", "10 % de la rémunération brute totale", "15 % de la rémunération brute totale"], "a": 1, "e": "Art. L1243-8 et Service-public (F803) : au minimum 10 % ; 6 % possible par accord avec accès à la formation (art. L1243-9)."}
+];
+const L=["A","B","C"];
+const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
+let i=0,score=0,answers=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(){
+  const it=Q[i];
+  prog.style.width=(i/Q.length*100)+'%';
+  count.textContent='Question '+(i+1)+' sur '+Q.length;
+  pts.textContent=score+' point'+(score>1?'s':'');
+  stage.innerHTML='<p class="q">'+esc(it.q)+'</p><div class="opts">'+it.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>').join('')+'</div><div class="fb" id="fb"></div><div class="actions" id="act"></div>';
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+  stage.querySelector('.opt').focus({preventScroll:true});
+}
+function pick(k){
+  const it=Q[i],good=k===it.a;
+  if(good)score++;
+  answers.push(good);
+  stage.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(n===it.a)b.classList.add('ok');else if(n===k)b.classList.add('ko')});
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML='<strong>'+(good?'Bonne réponse !':'Pas tout à fait. La bonne réponse est '+L[it.a]+'.')+'</strong>'+esc(it.e);
+  pts.textContent=score+' point'+(score>1?'s':'');
+  const last=i===Q.length-1;
+  document.getElementById('act').innerHTML='<button class="btn" id="next">'+(last?'Voir mon résultat':'Question suivante')+'</button>';
+  const n=document.getElementById('next');
+  n.addEventListener('click',()=>{i++;i<Q.length?show():end()});
+  n.focus({preventScroll:true});
+}
+function end(){
+  prog.style.width='100%';
+  count.textContent='Terminé';
+  const n=Q.length,msg=score===n?'Parfait, toutes les procédures sont maîtrisées.':score>=n*0.75?'Très bien : relisez les points manqués ci-dessous.':score>=n*0.5?'C\'est un bon début : revoyez les fiches « À retenir ».':'Reprenez le cours page par page, puis refaites le QCM.';
+  stage.innerHTML='<div class="result"><p>Votre score</p><div class="score">'+score+' / '+Q.length+'</div><p>'+msg+'</p><ul class="recap">'+Q.map((it,n)=>'<li class="'+(answers[n]?'':'k')+'">'+(n+1)+'. '+(answers[n]?'Réussie':'À revoir')+' : '+esc(it.o[it.a])+'</li>').join('')+'</ul><div class="actions" style="justify-content:center"><button class="btn alt" id="again">Recommencer</button></div></div>';
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;answers=[];show()});
+}
+show();
+}
+</script>
+</body>
+</html>
