@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz GP – L'alternance en 2026</title>
+<style>
+:root{--navy:#0A1E3D;--teal:#1A8A8A;--teal-l:#E3F3F1;--coral:#F2785C;--coral-l:#FDECE7;--sun:#F6C453;--bg:#F5F8F7;--txt:#1F2A37;--mut:#5B6675;--ok:#2E9E6A;--ok-l:#E4F5EC;--ko:#D2513B;--ko-l:#FBE7E3}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;border-radius:18px;padding:22px 22px 18px;margin-bottom:18px}
+header h1{margin:0 0 4px;font-size:1.35rem;line-height:1.3}
+header p{margin:0;opacity:.9;font-size:.95rem}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(10,30,61,.07)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:.85rem;color:var(--mut)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:.78rem}
+.tag.h{background:var(--teal-l);color:var(--teal)}.tag.o{background:var(--coral-l);color:#B9482F}
+.bar{height:8px;background:#E6ECEB;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sun));width:0;transition:width .3s}
+h2{font-size:1.12rem;margin:0 0 16px;line-height:1.4}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #DDE5E4;border-radius:12px;padding:12px 14px;margin:0 0 10px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#FAFDFC}
+.opt b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal-l);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:var(--ok-l)}.opt.good b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--ko);background:var(--ko-l)}.opt.bad b{background:var(--ko);color:#fff}
+.fb{margin-top:8px;padding:14px 16px;border-radius:12px;background:#F7FAF9;border-left:5px solid var(--teal);display:none}
+.fb.show{display:block}.fb strong.v{display:block;margin-bottom:4px}
+.fb .ok{color:var(--ok)}.fb .ko{color:var(--ko)}
+.fb small{display:block;margin-top:8px;color:var(--mut)}
+.nav{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.btn[hidden]{display:none}
+.score{font-size:3rem;font-weight:800;color:var(--navy);margin:6px 0}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.res-grid div{background:var(--bg);border-radius:12px;padding:12px}
+.res-grid b{display:block;font-size:1.3rem;color:var(--navy)}
+.rev{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--ko-l);font-size:.93rem}
+.rev p{margin:4px 0}
+.start ul{padding-left:20px}.start li{margin:4px 0}
+footer{text-align:center;color:var(--mut);font-size:.8rem;margin-top:20px}
+@media(max-width:520px){.res-grid{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>L'alternance en 2026 : apprentissage, contrat de professionnalisation et aides</h1>
+<p>Parcours Gestionnaire de paie · Quiz de révision · 15 questions · à jour décembre 2026</p>
+</header>
+<main id="app" class="card"></main>
+<footer>Sandrine LEFEBVRE · Formatrice droit social · Questions tirées du support « L'alternance en 2026 »</footer>
+</div>
+<script>
+const Q=[{"t": "Les contrats, l'embauche et la rupture", "q": "Jusqu'à quel âge peut-on en principe signer un contrat d'apprentissage ?", "o": ["25 ans révolus", "29 ans révolus", "30 ans révolus", "Pas de limite d'âge"], "a": 1, "e": "L'apprentissage est ouvert de 16 à 29 ans révolus. Des dérogations existent (apprenti reconnu travailleur handicapé, sportif de haut niveau, création ou reprise d'entreprise, nouveau contrat pour un diplôme supérieur).", "s": "Code du travail, art. L. 6222-1 et L. 6222-2"}, {"t": "Les contrats, l'embauche et la rupture", "q": "Quelle part minimale de la durée du contrat d'apprentissage est consacrée à la formation en CFA ?", "o": ["10 %", "15 %", "25 %", "50 %"], "a": 2, "e": "La formation en CFA représente au moins 25 % de la durée totale du contrat. Le reste du temps se passe en entreprise.", "s": "Code du travail, art. L. 6211-2"}, {"t": "Les contrats, l'embauche et la rupture", "q": "Quelle est la durée minimale de formation d'un contrat de professionnalisation ?", "o": ["50 heures", "100 heures", "150 heures", "300 heures"], "a": 2, "e": "Les actions de formation durent entre 15 % et 25 % de la durée du contrat, avec un minimum de 150 heures.", "s": "Code du travail, art. L. 6325-13"}, {"t": "Le salaire", "q": "Quel est le SMIC brut mensuel (35 h) au 1er décembre 2026 ?", "o": ["1 801,80 €", "1 855,00 €", "1 897,35 €", "1 925,00 €"], "a": 2, "e": "Le SMIC a été revalorisé de 1,6 % au 1er décembre 2026 : 12,51 € brut de l'heure, soit 1 897,35 € brut par mois pour 35 heures. Le montant au 1er janvier 2027 est à vérifier dès la publication du décret.", "s": "Décret n° 2026-1082 du 25 novembre 2026"}, {"t": "Le salaire", "q": "Léa, 19 ans, est en 1re année d'apprentissage. Quel pourcentage du SMIC au minimum ?", "o": ["27 %", "43 %", "51 %", "67 %"], "a": 1, "e": "De 18 à 20 ans : 43 % du SMIC en 1re année, 51 % en 2e année, 67 % en 3e année.", "s": "Code du travail, art. D. 6222-26"}, {"t": "Le salaire", "q": "Un apprenti de 26 ans touche au minimum :", "o": ["53 % du SMIC", "78 % du SMIC", "100 % du SMIC ou du minimum conventionnel", "85 % du minimum conventionnel"], "a": 2, "e": "À partir de 26 ans, l'apprenti perçoit au moins 100 % du SMIC, ou du minimum conventionnel s'il est plus favorable.", "s": "Code du travail, art. D. 6222-26"}, {"t": "Le salaire", "q": "À partir de quel âge le salaire de l'apprenti se calcule-t-il sur le minimum conventionnel s'il est plus favorable ?", "o": ["18 ans", "21 ans", "25 ans", "26 ans"], "a": 1, "e": "Dès 21 ans, le pourcentage s'applique au plus favorable entre le SMIC et le minimum conventionnel de l'emploi occupé. C'est le piège fréquent en paie.", "s": "Code du travail, art. D. 6222-26"}, {"t": "Le salaire", "q": "Inès, 23 ans, titulaire d'un bac pro, signe un contrat de professionnalisation. Son salaire minimum est de :", "o": ["55 % du SMIC", "70 % du SMIC", "80 % du SMIC", "100 % du SMIC"], "a": 2, "e": "De 21 à 25 ans : 70 % du SMIC, porté à 80 % pour un titulaire d'au moins un bac professionnel (ou d'un titre ou diplôme professionnel de même niveau).", "s": "Code du travail, art. D. 6325-15"}, {"t": "Cotisations et aides", "q": "Contrat d'apprentissage signé en octobre 2026 : la part du salaire exonérée de cotisations salariales va jusqu'à :", "o": ["50 % du SMIC", "79 % du SMIC", "100 % du SMIC", "Toutes les cotisations"], "a": 0, "e": "Pour les contrats conclus depuis le 1er mars 2025, l'exonération des cotisations salariales est limitée à 50 % du SMIC (79 % avant). La CSG-CRDS est due au-delà de 50 % du SMIC.", "s": "Loi de financement de la Sécurité sociale pour 2025 ; URSSAF"}, {"t": "Cotisations et aides", "q": "Depuis le 1er janvier 2026, comment s'appelle la réduction générale des cotisations patronales ?", "o": ["Réduction Fillon", "RGDU (réduction générale dégressive unique)", "Réduction dégressive employeur", "Bonus emploi"], "a": 1, "e": "Depuis le 1er janvier 2026, la réduction générale s'appelle la RGDU. Elle s'applique aussi aux salaires des apprentis.", "s": "URSSAF"}, {"t": "Cotisations et aides", "q": "Une entreprise de 30 salariés embauche en septembre 2026 un apprenti en CAP. Quelle aide ?", "o": ["Aucune aide", "Aide unique de 5 000 €", "Aide exceptionnelle de 4 500 €", "Aide exceptionnelle 2 000 €"], "a": 1, "e": "Moins de 250 salariés et diplôme jusqu'au bac (le CAP est de niveau 3) : c'est l'aide unique de 5 000 € pour la 1re année.", "s": "Code du travail, art. D. 6243-2 ; décret n° 2026-168"}, {"t": "Cotisations et aides", "q": "Une entreprise de 40 salariés embauche en octobre 2026 une apprentie en BTS. Montant max. de l'aide ?", "o": ["2 000 €", "4 500 €", "6 000 €", "Aucune"], "a": 1, "e": "BTS = niveau 5. Pour une entreprise de moins de 250 salariés, l'aide exceptionnelle 2026 est de 4 500 € (6 000 € si l'apprentie est en situation de handicap).", "s": "Décret n° 2026-168 du 6 mars 2026"}, {"t": "Cotisations et aides", "q": "Que verse l'employeur pour un apprenti préparant un master (niveau 7) ?", "o": ["Rien", "Une participation de 750 € au CFA", "Une participation de 2 000 € au CFA", "La totalité du coût de la formation"], "a": 1, "e": "Pour les formations de niveaux 6 et 7 (licence, master), l'employeur verse une participation forfaitaire de 750 € au financement de la formation.", "s": "Code du travail, art. R. 6332-25-1"}, {"t": "Cotisations et aides", "q": "Une PME embauche en contrat de professionnalisation un demandeur d'emploi de 30 ans. Quelle aide peut-elle demander ?", "o": ["Aide unique 5 000 €", "Aide exceptionnelle 5 000 €", "L'aide forfaitaire à l'employeur (AFE) de France Travail", "Aucune aide"], "a": 2, "e": "L'AFE de France Travail peut aller jusqu'à 2 000 € pour l'embauche d'un demandeur d'emploi de 26 ans ou plus en contrat de professionnalisation. Elle se cumule avec l'aide de l'État dès 45 ans.", "s": "France Travail – aides à l'embauche"}, {"t": "Les contrats, l'embauche et la rupture", "q": "Après les 45 premiers jours en entreprise, que doit faire un apprenti qui veut démissionner ?", "o": ["Il peut démissionner librement", "Il doit saisir le médiateur de l'apprentissage puis respecter un préavis", "Il doit obtenir l'accord du CFA uniquement", "La démission est impossible"], "a": 1, "e": "Il saisit d'abord le médiateur, informe l'employeur au moins 5 jours après, et la rupture intervient au moins 7 jours après cette information.", "s": "Code du travail, art. L. 6222-18 et D. 6222-21-1"}];
+const TH=[...new Set(Q.map(q=>q.t))];
+const L=["A","B","C","D"];
+const app=document.getElementById("app");
+let i=0,answers=[];
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function start(){
+  i=0;answers=[];
+  app.innerHTML=`<div class="start"><h2>Bienvenue !</h2>
+  <p>Ce quiz reprend le focus « L'alternance en 2026 » en ${TH.length} thèmes :</p>
+  <ul>${TH.map(t=>`<li><b>${esc(t)}</b> : ${Q.filter(q=>q.t===t).length} question${Q.filter(q=>q.t===t).length>1?"s":""}</li>`).join("")}</ul>
+  <p>Une seule bonne réponse par question. Après chaque réponse, une explication s'affiche. À la fin : votre score et les points à revoir.</p>
+  <p><b>En groupe :</b> chaque équipe se met d'accord, puis on valide ensemble.</p>
+  <div class="nav"><button class="btn" onclick="show()">Commencer</button></div></div>`;
+}
+function show(){
+  const q=Q[i];
+  app.innerHTML=`<div class="meta"><span class="tag ${TH.indexOf(q.t)%2?"o":"h"}">${esc(q.t)}</span><span>Question ${i+1} / ${Q.length}</span></div>
+  <div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div>
+  <h2>${esc(q.q)}</h2>
+  <div id="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join("")}</div>
+  <div class="fb" id="fb"></div>
+  <div class="nav"><button class="btn" id="next" hidden>${i<Q.length-1?"Question suivante":"Voir mon résultat"}</button></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.k)));
+  document.getElementById("next").addEventListener("click",()=>{i++;i<Q.length?show():end()});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function pick(k){
+  const q=Q[i];answers[i]=k;
+  app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("good");else if(j===k)b.classList.add("bad")});
+  const ok=k===q.a,fb=document.getElementById("fb");
+  fb.innerHTML=`<strong class="v ${ok?"ok":"ko"}">${ok?"Bonne réponse !":"Pas tout à fait : la bonne réponse est "+L[q.a]+"."}</strong>${esc(q.e)}<small>Source : ${esc(q.s)}</small>`;
+  fb.classList.add("show");
+  const n=document.getElementById("next");n.hidden=false;n.focus({preventScroll:true});
+}
+function end(){
+  const good=Q.filter((q,k)=>answers[k]===q.a).length;
+  const part=t=>{const idx=Q.map((q,k)=>k).filter(k=>Q[k].t===t);return `${idx.filter(k=>answers[k]===Q[k].a).length} / ${idx.length}`};
+  const miss=Q.map((q,k)=>k).filter(k=>answers[k]!==Q[k].a);
+  const pct=Math.round(good/Q.length*100);
+  const msg=pct>=80?"Excellent, les notions sont acquises !":pct>=60?"Bon travail : relisez les points ci-dessous.":"Reprenez le cours sur les points ci-dessous, puis refaites le quiz.";
+  app.innerHTML=`<h2>Votre résultat</h2><div class="score">${good} / ${Q.length}</div><p>${msg}</p>
+  <div class="res-grid">${TH.map(t=>`<div>${esc(t)}<b>${part(t)}</b></div>`).join("")}</div>
+  ${miss.length?`<h2>Points à revoir</h2>`+miss.map(k=>`<div class="rev"><p><b>Q${k+1}. ${esc(Q[k].q)}</b></p><p>Bonne réponse : ${L[Q[k].a]}. ${esc(Q[k].o[Q[k].a])}</p><p>${esc(Q[k].e)}</p></div>`).join(""):"<p>Aucune erreur, bravo !</p>"}
+  <div class="nav"><button class="btn sec" onclick="start()">Recommencer</button></div>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+start();
+</script>
+</body>
+</html>
