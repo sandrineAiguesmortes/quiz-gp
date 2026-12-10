@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM · Bilan RH 2026 : ce qui change pour la paie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bienveillant, clair, pour apprenants en formation paie
+   IDEA: une fiche-question de révision qu'on retourne pour lire la réponse
+   PICTURE: la carte-question elle-même, grande, avec ses trois choix
+   COLOUR and TYPE: bleu doux et vert du logo, fond très clair ; Nunito Sans
+   LAYOUT: une colonne, une question à la fois, barre de progression en haut */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#121a24);--card:light-dark(#ffffff,#1b2633);--ink:light-dark(#1b2b4b,#e8eef6);
+--muted:light-dark(#5a6275,#a9b4c4);--blue:light-dark(#3e6a99,#8fb3dc);--blueSoft:light-dark(#e7f0f9,#22344a);
+--green:light-dark(#4e8a3e,#9fd08b);--greenSoft:light-dark(#eef7e7,#1f3324);--red:light-dark(#a3413a,#f0a39c);--redSoft:light-dark(#fbeceb,#3a2221);--line:light-dark(#d5e1ee,#2c3c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--blue)}
+header p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.bar{height:10px;border-radius:5px;background:var(--blueSoft);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(30,60,100,.45);border:1px solid var(--line)}
+.q{font-size:clamp(20px,3.6vw,25px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-weight:800}
+.opt.ok{background:var(--greenSoft);border-color:var(--green)}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.ko{background:var(--redSoft);border-color:var(--red)}
+.opt.ko b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--greenSoft)}.fb.bad{background:var(--redSoft)}
+.fb strong{display:block;margin-bottom:4px}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 22px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--green)}
+.result{text-align:center}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--blue);margin:10px 0}
+.result p{margin:0 0 8px}
+.recap{text-align:left;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.recap li{padding:10px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.recap li.k{background:var(--redSoft)}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QCM · Bilan RH 2026 : ce qui change pour la paie</h1>
+    <p>Actualité sociale · 20 questions, une seule bonne réponse par question.</p>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="meta"><span id="count"></span><span id="pts"></span></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Sources : <a href="https://entreprendre.service-public.gouv.fr">Service-public.fr</a>, <a href="https://code.travail.gouv.fr">Code du travail numérique</a>, <a href="https://www.net-entreprises.fr">net-entreprises.fr</a>. Support de Sandrine Lefebvre, à jour au 10 décembre 2026.</footer>
+</div>
+<script>
+{
+const Q=[
+ {"q": "Depuis le 1er juin 2026, le Smic horaire brut est de :", "o": ["12,31 €", "12,02 €", "11,88 €"], "a": 0, "e": "Arrêté du 22 mai 2026 : +2,41 %, soit 1 867,02 € brut par mois pour 35 heures."},
+ {"q": "Pour calculer la RGDU en 2026, quelle valeur du Smic retient-on ?", "o": ["Celle du 1er juin 2026", "Celle du 1er janvier 2026, toute l’année", "La moyenne des deux valeurs"], "a": 1, "e": "Décret du 12 juin 2026 : la valeur du 1er janvier 2026 reste la référence pour toute l’année."},
+ {"q": "La RGDU s’applique aux rémunérations inférieures à :", "o": ["1,6 Smic", "2,5 Smic", "3 Smic"], "a": 2, "e": "Depuis le 1er janvier 2026, le champ passe de 1,6 à 3 Smic (service-public.gouv.fr)."},
+ {"q": "En 2026, la déduction forfaitaire patronale sur les heures supplémentaires :", "o": ["reste réservée aux entreprises de moins de 250 salariés", "s’applique à toutes les entreprises", "est supprimée"], "a": 1, "e": "LFSS 2026 : 1,50 € par heure sous 20 salariés, 0,50 € à partir de 20 salariés, sans plafond d’effectif."},
+ {"q": "Le taux de la contribution patronale sur l’indemnité de rupture conventionnelle est désormais de :", "o": ["30 %", "40 %", "50 %"], "a": 1, "e": "LFSS 2026 : il passe de 30 % à 40 % sur la part exclue de l’assiette des cotisations, pour les ruptures dont le terme est postérieur au 1er janvier 2026."},
+ {"q": "Après une rupture conventionnelle (fin du contrat depuis le 1er septembre 2026), un allocataire de moins de 55 ans en métropole est indemnisé au maximum :", "o": ["18 mois", "24 mois", "15 mois"], "a": 2, "e": "Loi du 11 juin 2026 : 15 mois au lieu de 18 mois."},
+ {"q": "Depuis le 1er septembre 2026, un premier arrêt maladie est prescrit pour :", "o": ["31 jours au maximum", "15 jours au maximum", "62 jours au maximum"], "a": 0, "e": "Décrets du 12 juin 2026 : 31 jours pour une première prescription, sauf dérogation justifiée."},
+ {"q": "Chaque prolongation d’arrêt maladie est limitée à :", "o": ["31 jours", "90 jours", "62 jours"], "a": 2, "e": "Décrets du 12 juin 2026 : 62 jours par prolongation."},
+ {"q": "Le plafond de 62 jours signifie que :", "o": ["l’absence totale ne peut pas dépasser 62 jours", "chaque avis de prolongation est limité, mais plusieurs prolongations restent possibles", "le maintien de salaire s’arrête au bout de 62 jours"], "a": 1, "e": "C’est un plafond par prescription, pas une durée maximale d’absence."},
+ {"q": "Pour une ALD non exonérante, les IJ sont versées au maximum pendant :", "o": ["1 an", "3 ans", "6 mois"], "a": 0, "e": "Décret du 16 septembre 2026 : 1 an au lieu de 3, pour les arrêts prescrits depuis le 15 octobre 2026. Les ALD exonérantes gardent 3 ans."},
+ {"q": "Le nouveau plafond des IJSS AT/MP concerne :", "o": ["tous les arrêts en cours au 1er novembre 2026", "les arrêts liés à un accident ou une maladie professionnelle survenus depuis le 1er novembre 2026", "uniquement les arrêts maladie ordinaires"], "a": 1, "e": "Décret du 30 septembre 2026 : un accident survenu avant le 1er novembre garde l’ancien plafond."},
+ {"q": "Avec ce nouveau plafond, en cas de maintien de salaire pour un salarié bien rémunéré, le complément versé par l’employeur :", "o": ["augmente", "diminue", "ne change pas"], "a": 0, "e": "Les IJSS étant plus faibles au-delà d’environ 1,8 Smic, la part à la charge de l’employeur augmente."},
+ {"q": "Depuis la loi contre les fraudes du 25 juin 2026, en cas de fraude avérée aux IJ signalée par l’Assurance maladie, l’employeur :", "o": ["doit doubler le complément", "n’est plus tenu de verser le complément de salaire légal", "doit licencier le salarié"], "a": 1, "e": "Loi n° 2026-534 du 25 juin 2026 (vie-publique.fr)."},
+ {"q": "Le congé supplémentaire de naissance permet à chaque parent de prendre :", "o": ["1 ou 2 mois", "15 jours", "6 mois"], "a": 0, "e": "En vigueur depuis le 1er juillet 2026, après le congé de maternité, de paternité ou d’adoption."},
+ {"q": "Ce congé est indemnisé :", "o": ["à 100 % du salaire", "à 70 % du salaire net le 1er mois, puis 60 % le 2e, dans la limite du PASS", "à 50 % pendant 2 mois"], "a": 1, "e": "Indemnités journalières versées par l’Assurance maladie (info.gouv.fr)."},
+ {"q": "Le salarié doit prévenir son employeur avant ce congé au moins :", "o": ["8 jours avant", "un mois avant", "trois mois avant"], "a": 1, "e": "Délai d’au moins un mois (info.gouv.fr)."},
+ {"q": "Côté paie, le début du congé supplémentaire de naissance se déclare :", "o": ["par un signalement DSN dans les 5 jours, avec le formulaire de transmission des dates", "uniquement dans la DSN mensuelle suivante", "par courrier à la CAF"], "a": 0, "e": "Depuis octobre 2026 : signalement DSN motif 20 dans les 5 jours, plus le formulaire (net-entreprises.fr)."},
+ {"q": "Si les anomalies signalées par le CRM de rappel ne sont ni corrigées ni contestées dans les délais :", "o": ["rien ne se passe", "l’Urssaf peut émettre une DSN de substitution", "l’entreprise doit refaire toutes ses DSN de l’année"], "a": 1, "e": "Première vague de DSN de substitution en juin 2026 (net-entreprises.fr)."},
+ {"q": "Le congé à l’annonce d’un handicap ou d’une maladie grave de l’enfant est désormais de :", "o": ["5 jours ouvrables", "15 jours ouvrables", "10 jours ouvrables"], "a": 2, "e": "Loi n° 2026-492 du 12 juin 2026 : il passe de 5 à 10 jours ouvrables."},
+ {"q": "Le plafond unique d’exonération des indemnités de rupture à 1 PASS :", "o": ["est en vigueur depuis le 1er janvier 2026", "est un projet des budgets 2027, encore en discussion au 10 décembre 2026", "a été abandonné"], "a": 1, "e": "Prévu par le PLF et le PLFSS 2027, non adoptés à ce jour : rien n’est définitif."}
+];
+const L=["A","B","C"];
+const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
+let i=0,score=0,answers=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(){
+  const it=Q[i];
+  prog.style.width=(i/Q.length*100)+'%';
+  count.textContent='Question '+(i+1)+' sur '+Q.length;
+  pts.textContent=score+' point'+(score>1?'s':'');
+  stage.innerHTML='<p class="q">'+esc(it.q)+'</p><div class="opts">'+it.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>').join('')+'</div><div class="fb" id="fb"></div><div class="actions" id="act"></div>';
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+  stage.querySelector('.opt').focus({preventScroll:true});
+}
+function pick(k){
+  const it=Q[i],good=k===it.a;
+  if(good)score++;
+  answers.push(good);
+  stage.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(n===it.a)b.classList.add('ok');else if(n===k)b.classList.add('ko')});
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML='<strong>'+(good?'Bonne réponse !':'Pas tout à fait. La bonne réponse est '+L[it.a]+'.')+'</strong>'+esc(it.e);
+  pts.textContent=score+' point'+(score>1?'s':'');
+  const last=i===Q.length-1;
+  document.getElementById('act').innerHTML='<button class="btn" id="next">'+(last?'Voir mon résultat':'Question suivante')+'</button>';
+  const n=document.getElementById('next');
+  n.addEventListener('click',()=>{i++;i<Q.length?show():end()});
+  n.focus({preventScroll:true});
+}
+function end(){
+  prog.style.width='100%';
+  count.textContent='Terminé';
+  const n=Q.length,msg=score===n?'Parfait, l\'actualité 2026 est maîtrisée.':score>=n*0.75?'Très bien : relisez les points manqués ci-dessous.':score>=n*0.5?'C\'est un bon début : revoyez la carte de synthèse du support.':'Reprenez le support diapositive par diapositive, puis refaites le QCM.';
+  stage.innerHTML='<div class="result"><p>Votre score</p><div class="score">'+score+' / '+Q.length+'</div><p>'+msg+'</p><ul class="recap">'+Q.map((it,n)=>'<li class="'+(answers[n]?'':'k')+'">'+(n+1)+'. '+(answers[n]?'Réussie':'À revoir')+' : '+esc(it.o[it.a])+'</li>').join('')+'</ul><div class="actions" style="justify-content:center"><button class="btn alt" id="again">Recommencer</button></div></div>';
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;answers=[];show()});
+}
+show();
+}
+</script>
+</body>
+</html>
