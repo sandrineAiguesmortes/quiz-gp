@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM de révision · Bloc 2 Gestionnaire de paie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Même charte que les autres QCM du dépôt : bleu doux et vert du logo, fond clair, Nunito Sans.
+   Une question à la fois, étiquette du thème et du type (connaissance / cas pratique). */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#121a24);--card:light-dark(#ffffff,#1b2633);--ink:light-dark(#1b2b4b,#e8eef6);
+--muted:light-dark(#5a6275,#a9b4c4);--blue:light-dark(#3e6a99,#8fb3dc);--blueSoft:light-dark(#e7f0f9,#22344a);
+--green:light-dark(#4e8a3e,#9fd08b);--greenSoft:light-dark(#eef7e7,#1f3324);--red:light-dark(#a3413a,#f0a39c);--redSoft:light-dark(#fbeceb,#3a2221);
+--sun:light-dark(#b86a12,#f2c27a);--sunSoft:light-dark(#fdf1e2,#3a2c18);--line:light-dark(#d5e1ee,#2c3c50)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--blue)}
+header p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.bar{height:10px;border-radius:5px;background:var(--blueSoft);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(30,60,100,.45);border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--blueSoft);color:var(--blue)}
+.tag.P{background:var(--sunSoft);color:var(--sun)}
+.tag.C{background:var(--greenSoft);color:var(--green)}
+.q{font-size:clamp(20px,3.6vw,24px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible,.theme:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-weight:800}
+.opt.ok{background:var(--greenSoft);border-color:var(--green)}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.ko{background:var(--redSoft);border-color:var(--red)}
+.opt.ko b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--greenSoft)}.fb.bad{background:var(--redSoft)}
+.fb strong{display:block;margin-bottom:4px}
+.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 22px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--green)}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+.intro p{margin:0 0 12px}
+.intro h2{font-size:20px;margin:22px 0 10px}
+.themes{display:grid;gap:10px}
+.theme{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:14px;padding:12px 16px;cursor:pointer}
+.theme:hover{border-color:var(--blue)}
+.theme span{flex:1}.theme small{flex:none;color:var(--muted);white-space:nowrap}
+.result{text-align:center}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--blue);margin:10px 0}
+.result p{margin:0 0 8px}
+.bytheme{text-align:left;margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.bytheme li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.bytheme li.low{background:var(--redSoft)}
+.result h2{font-size:18px;text-align:left;margin:24px 0 8px}
+.recap{text-align:left;margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.recap li{padding:10px 14px;border-radius:12px;background:var(--redSoft);font-size:15px}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QCM de révision · Bloc 2</h1>
+    <p>Gestion et suspension du temps de travail, alternance, entretiens de parcours professionnel et d'évaluation · 60 questions</p>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="meta"><span id="count"></span><span id="pts"></span></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Sources : Code du travail, Code de la sécurité sociale, <a href="https://www.service-public.gouv.fr/">Service-Public.fr</a> et <a href="https://code.travail.gouv.fr/">Code du travail numérique</a>. Règles en vigueur en décembre 2026. Support de Sandrine Lefebvre, formatrice.</footer>
+</div>
+<script>
+{
+const T=["Durée du travail", "Heures supplémentaires et horaires particuliers", "Congés payés", "Congés familiaux et autres congés", "Maladie, accident du travail et maladie professionnelle", "Alternance", "Entretiens de parcours professionnel et d'évaluation"];
+const ALL=[
+{
+"t": 4,
+"k": "C",
+"q": "Dans quel délai le salarié malade envoie-t-il son avis d'arrêt de travail à son employeur ?",
+"o": [
+"48 heures",
+"8 jours",
+"24 heures",
+"72 heures"
+],
+"a": 0,
+"e": "Le salarié transmet son arrêt dans les 48 heures. De son côté, l'employeur fait le signalement d'arrêt de travail en DSN dans les 5 jours."
+},
+{
+"t": 0,
+"k": "C",
+"q": "À partir de quelle durée de travail quotidienne le salarié a-t-il droit à une pause d'au moins 20 minutes ?",
+"o": [
+"8 heures",
+"4 heures",
+"6 heures",
+"4 h 30"
+],
+"a": 2,
+"e": "Pause de 20 minutes consécutives dès que le temps de travail quotidien atteint 6 heures (art. L3121-16). Pour les moins de 18 ans : 30 minutes après 4 h 30."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Depuis le 1er juillet 2026, le congé supplémentaire de naissance permet à chaque parent de s'absenter au maximum :",
+"o": [
+"2 mois",
+"1 semaine",
+"6 mois",
+"1 an"
+],
+"a": 0,
+"e": "1 ou 2 mois par parent, indemnisés à 70 % du salaire net le 1er mois et 60 % le 2e. Il s'ajoute aux congés de maternité et de paternité."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Margot n'a pas pu prendre ses congés à cause d'un long arrêt maladie. Combien de temps sont-ils reportés ?",
+"o": [
+"Ils sont perdus",
+"6 mois après la reprise",
+"15 mois, à compter de l'information donnée par l'employeur après sa reprise",
+"Jusqu'au 31 mai suivant"
+],
+"a": 2,
+"e": "Report de 15 mois. Le délai court à partir du moment où l'employeur informe le salarié, dans le mois qui suit sa reprise, de ses jours et de la date limite pour les prendre (art. L3141-19-1 et L3141-19-3)."
+},
+{
+"t": 6,
+"k": "P",
+"q": "Julie reprend après un congé parental d'éducation. Son dernier entretien de parcours professionnel date de 3 ans. Que doit faire l'employeur ?",
+"o": [
+"Attendre la date des 4 ans",
+"Rien, car le congé parental suspend l'obligation",
+"Organiser un entretien d'évaluation à la place",
+"Lui proposer un entretien de parcours professionnel à son retour"
+],
+"a": 3,
+"e": "L'entretien est proposé au salarié qui revient d'un congé de maternité, d'un congé parental d'éducation, d'un congé de proche aidant, d'un congé sabbatique ou d'un long arrêt maladie, sauf s'il en a eu un dans les 12 mois précédents (art. L6315-1)."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Comment l'indemnité de congés payés est-elle déterminée ?",
+"o": [
+"On compare le maintien de salaire et la règle du dixième, et on retient le plus favorable au salarié",
+"Toujours par le maintien de salaire",
+"Au choix de l'employeur",
+"Toujours par la règle du dixième"
+],
+"a": 0,
+"e": "L'indemnité est la plus favorable des deux méthodes : maintien de salaire ou dixième de la rémunération brute de la période de référence (art. L3141-24)."
+},
+{
+"t": 0,
+"k": "P",
+"q": "Dans un laboratoire, Sonia doit enfiler sur place une blouse et des chaussures de sécurité imposées. Que prévoit la loi pour ce temps d'habillage ?",
+"o": [
+"Une contrepartie obligatoire, en repos ou en argent",
+"Sonia peut refuser de porter la tenue",
+"Rien, ce temps n'a aucune conséquence",
+"Il est toujours payé comme du travail effectif"
+],
+"a": 0,
+"e": "Le temps d'habillage n'est pas du travail effectif, mais il ouvre droit à une contrepartie quand la tenue est imposée et enfilée sur le lieu de travail (art. L3121-3)."
+},
+{
+"t": 0,
+"k": "C",
+"q": "La durée légale de 35 heures par semaine correspond :",
+"o": [
+"à une durée minimale imposée à tous les contrats",
+"à une règle réservée aux entreprises de plus de 20 salariés",
+"à un maximum qu'on ne peut jamais dépasser",
+"au seuil à partir duquel les heures deviennent des heures supplémentaires"
+],
+"a": 3,
+"e": "La durée légale (art. L3121-27) n'est pas un plafond : c'est le seuil de déclenchement des heures supplémentaires. Les plafonds sont les durées maximales."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Combien de jours ouvrables de congés payés peut-on prendre au maximum en une seule fois ?",
+"o": [
+"24 jours ouvrables",
+"12 jours ouvrables",
+"30 jours ouvrables",
+"18 jours ouvrables"
+],
+"a": 0,
+"e": "La durée des congés pris en une seule fois ne peut pas dépasser 24 jours ouvrables (art. L3141-17), sauf contraintes géographiques particulières."
+},
+{
+"t": 4,
+"k": "C",
+"q": "L'employeur doute que l'accident soit lié au travail. Jusqu'à quand peut-il émettre des réserves motivées ?",
+"o": [
+"Dans les 30 jours",
+"Avec la déclaration ou dans les 10 jours francs qui suivent",
+"À tout moment de l'instruction",
+"Dans les 48 heures"
+],
+"a": 1,
+"e": "Les réserves motivées accompagnent la déclaration ou sont envoyées dans les 10 jours francs qui suivent (art. R441-6 CSS)."
+},
+{
+"t": 5,
+"k": "P",
+"q": "Après 30 jours de formation pratique en entreprise, l'employeur de Lucas, apprenti, veut rompre le contrat. Est-ce possible ?",
+"o": [
+"Oui, mais seulement pour faute grave",
+"Oui, librement et par écrit, car on est dans les 45 premiers jours",
+"Non, il faut l'accord du CFA",
+"Non, un contrat d'apprentissage ne se rompt jamais avant son terme"
+],
+"a": 1,
+"e": "Pendant les 45 premiers jours, consécutifs ou non, de formation pratique en entreprise, l'employeur comme l'apprenti peuvent rompre librement, par écrit."
+},
+{
+"t": 0,
+"k": "P",
+"q": "Un agent d'accueil termine sa journée à 22 h. Le planning le fait reprendre le lendemain à 6 h. Que faut-il faire ?",
+"o": [
+"Décaler la reprise à 10 h, car il faut 12 heures de repos",
+"Rien, si le salarié donne son accord écrit",
+"Rien, 8 heures de repos suffisent",
+"Décaler la reprise à 9 h au plus tôt, pour respecter 11 heures de repos"
+],
+"a": 3,
+"e": "Le repos quotidien est de 11 heures consécutives au minimum (art. L3131-1). Fin à 22 h, reprise au plus tôt à 9 h. Le repos est de 12 heures pour les moins de 18 ans."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Karim a été en arrêt pour maladie non professionnelle pendant 3 mois. Acquiert-il des congés payés pendant cet arrêt ?",
+"o": [
+"Oui, mais seulement après 1 an d'ancienneté",
+"Oui, 2,5 jours par mois sans limite",
+"Oui, 2 jours ouvrables par mois, dans la limite de 24 jours par période",
+"Non, aucun"
+],
+"a": 2,
+"e": "Depuis la loi du 22 avril 2024, l'arrêt pour maladie non professionnelle ouvre droit à 2 jours ouvrables par mois, dans la limite de 24 jours par période d'acquisition (art. L3141-5-1)."
+},
+{
+"t": 6,
+"k": "C",
+"q": "Depuis le 26 octobre 2025, comment s'appelle l'entretien professionnel ?",
+"o": [
+"L'entretien de carrière",
+"L'entretien annuel d'évaluation",
+"L'entretien de compétences",
+"L'entretien de parcours professionnel"
+],
+"a": 3,
+"e": "La loi n° 2025-989 du 24 octobre 2025 a renommé l'entretien professionnel et modifié son rythme (art. L6315-1)."
+},
+{
+"t": 4,
+"k": "C",
+"q": "Dans quel délai l'employeur déclare-t-il un accident du travail à la CPAM ?",
+"o": [
+"48 heures, sans compter les dimanches et jours fériés",
+"15 jours",
+"5 jours",
+"24 heures"
+],
+"a": 0,
+"e": "L'employeur déclare l'accident dans les 48 heures, dimanches et jours fériés non compris (art. R441-3 CSS). Le salarié, lui, informe l'employeur dans les 24 heures."
+},
+{
+"t": 6,
+"k": "P",
+"q": "Dans une entreprise de 120 salariés, l'état des lieux montre que Julien n'a eu aucun entretien et aucune formation non obligatoire en 8 ans. Quelle est la conséquence ?",
+"o": [
+"Julien obtient automatiquement une augmentation",
+"L'employeur verse un abondement correctif de 3 000 € sur son CPF",
+"Une amende de 750 € versée au Trésor",
+"Aucune conséquence"
+],
+"a": 1,
+"e": "Dans les entreprises d'au moins 50 salariés, les deux manquements cumulés (entretiens et formation non obligatoire) entraînent un abondement correctif de 3 000 € sur le CPF."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Sans accord ni renonciation écrite, Paul prend 6 jours de son congé principal en février. Combien de jours de fractionnement acquiert-il ?",
+"o": [
+"2 jours",
+"Aucun",
+"1 jour",
+"3 jours"
+],
+"a": 0,
+"e": "6 jours ou plus pris hors de la période du 1er mai au 31 octobre donnent 2 jours ; 3 à 5 jours en donnent 1. La 5e semaine n'est pas comptée (art. L3141-23)."
+},
+{
+"t": 3,
+"k": "P",
+"q": "Lucas devient papa (naissance d'un seul enfant). À quels congés a-t-il droit au minimum ?",
+"o": [
+"25 jours ouvrables de congé de paternité, sans congé de naissance",
+"3 jours de congé de naissance, puis 25 jours calendaires de congé de paternité et d'accueil de l'enfant",
+"3 jours de congé de naissance seulement",
+"11 jours calendaires de congé de paternité"
+],
+"a": 1,
+"e": "Congé de naissance de 3 jours (art. L3142-4) et congé de paternité de 25 jours calendaires, 32 en cas de naissances multiples (art. L1225-35)."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Combien de jours de congés payés un salarié acquiert-il par mois de travail effectif ?",
+"o": [
+"2,5 jours ouvrables",
+"2 jours ouvrables",
+"2,08 jours ouvrables",
+"3 jours ouvrables"
+],
+"a": 0,
+"e": "2,5 jours ouvrables par mois, soit 30 jours ouvrables (5 semaines) par an (art. L3141-3)."
+},
+{
+"t": 4,
+"k": "P",
+"q": "Manon se blesse en voiture sur le trajet domicile-travail. Bénéficie-t-elle de la protection renforcée du contrat prévue pour l'accident du travail ?",
+"o": [
+"Non, et la CPAM ne l'indemnise pas",
+"Oui, après 1 an d'ancienneté",
+"Non, et la carence de 7 jours s'applique au complément de salaire de l'employeur",
+"Oui, exactement comme un accident du travail"
+],
+"a": 2,
+"e": "L'accident de trajet suit la même déclaration et les mêmes IJSS que l'accident du travail, mais n'ouvre pas la protection renforcée (art. L1226-7) et le complément employeur supporte 7 jours de carence (art. D1226-3)."
+},
+{
+"t": 6,
+"k": "P",
+"q": "Un manager veut profiter de l'entretien de parcours professionnel pour noter le travail de l'année et fixer des objectifs chiffrés. Que lui répondez-vous ?",
+"o": [
+"C'est obligatoire depuis 2025",
+"C'est interdit : cet entretien ne porte pas sur l'évaluation du travail ; il faut un entretien d'évaluation distinct",
+"C'est possible si le salarié est d'accord",
+"C'est possible dans les entreprises de moins de 50 salariés"
+],
+"a": 1,
+"e": "L'entretien de parcours professionnel porte sur les perspectives d'évolution (compétences, formation, mobilité) et donne lieu à un compte rendu remis au salarié. L'évaluation se fait dans un entretien distinct, qui peut avoir lieu le même jour."
+},
+{
+"t": 4,
+"k": "P",
+"q": "En déplacement chez un client, Nicolas se blesse le soir dans sa chambre d'hôtel. De quoi s'agit-il ?",
+"o": [
+"D'un accident de trajet",
+"D'un accident du travail (accident de mission)",
+"D'un accident de la vie privée",
+"D'une maladie professionnelle"
+],
+"a": 1,
+"e": "Le salarié en mission est protégé pendant toute la mission, y compris pour les actes de la vie courante, sauf s'il l'a interrompue pour un motif personnel (Cass. soc., 19 juillet 2001)."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Un accord d'entreprise fixe la majoration des heures supplémentaires à 10 %. Le salarié conteste. A-t-il raison ?",
+"o": [
+"Non : un accord peut même fixer 5 %",
+"Oui : le minimum est toujours de 25 %",
+"Non : un accord peut fixer un taux plus bas que 25 %, sans descendre sous 10 %",
+"Oui : seul un accord de branche peut fixer le taux"
+],
+"a": 2,
+"e": "Un accord d'entreprise ou, à défaut, de branche peut fixer un taux différent, jamais inférieur à 10 % (art. L3121-33)."
+},
+{
+"t": 6,
+"k": "P",
+"q": "Même situation que Julien, mais dans une entreprise de 35 salariés. L'abondement correctif de 3 000 € est-il dû ?",
+"o": [
+"Non : il ne concerne que les entreprises d'au moins 50 salariés, mais l'obligation d'entretien existe quand même",
+"Oui, quel que soit l'effectif",
+"Oui, mais réduit à 1 500 €",
+"Non, car l'entretien n'est pas obligatoire sous 50 salariés"
+],
+"a": 0,
+"e": "L'entretien est obligatoire dans toutes les entreprises. Seule la sanction de l'abondement correctif est réservée aux entreprises d'au moins 50 salariés ; le salarié peut demander des dommages-intérêts s'il prouve un préjudice."
+},
+{
+"t": 4,
+"k": "C",
+"q": "En maladie non professionnelle, à partir de quel jour d'arrêt les IJSS sont-elles versées ?",
+"o": [
+"À partir du 2e jour",
+"À partir du 8e jour",
+"Dès le 1er jour",
+"À partir du 4e jour (3 jours de carence)"
+],
+"a": 3,
+"e": "Les IJSS maladie sont versées après un délai de carence de 3 jours. En accident du travail ou en maternité, il n'y a pas de carence."
+},
+{
+"t": 1,
+"k": "C",
+"q": "À défaut d'accord, quelle est la période de travail de nuit ?",
+"o": [
+"De 21 h à 6 h",
+"De 22 h à 5 h",
+"De 20 h à 5 h",
+"De minuit à 7 h"
+],
+"a": 0,
+"e": "À défaut d'accord, tout travail effectué entre 21 heures et 6 heures est du travail de nuit (art. L3122-20)."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Yanis, employé d'un hôtel, travaille le 1er mai. Que doit-il percevoir ?",
+"o": [
+"Uniquement un jour de repos en compensation",
+"Son salaire majoré de 25 %",
+"Son salaire normal",
+"Son salaire, plus une indemnité égale à ce salaire : le salaire est doublé"
+],
+"a": 3,
+"e": "Dans les établissements qui ne peuvent pas interrompre leur activité, le 1er mai travaillé ouvre droit à une indemnité égale au salaire (art. L3133-6)."
+},
+{
+"t": 5,
+"k": "P",
+"q": "Emma termine son BTS en apprentissage le 31 août et signe un CDI dans la même entreprise le 1er septembre. Son employeur peut-il prévoir une période d'essai ?",
+"o": [
+"Oui, mais réduite de moitié",
+"Oui, sans tenir compte de l'apprentissage",
+"Oui, une période d'essai de 2 mois",
+"Non, sauf disposition conventionnelle contraire, et son apprentissage compte dans son ancienneté"
+],
+"a": 3,
+"e": "En cas d'embauche dans la même entreprise à l'issue de l'apprentissage, aucune période d'essai ne peut être imposée, sauf disposition conventionnelle contraire, et la durée de l'apprentissage compte pour l'ancienneté (art. L6222-16)."
+},
+{
+"t": 5,
+"k": "P",
+"q": "Une entreprise de 30 salariés embauche en septembre 2026 un apprenti qui prépare un CAP. Quelle aide de l'État peut-elle demander ?",
+"o": [
+"Aucune aide",
+"L'aide forfaitaire de France Travail",
+"L'aide exceptionnelle réservée aux diplômes du supérieur",
+"L'aide unique à l'apprentissage"
+],
+"a": 3,
+"e": "L'aide unique concerne les entreprises de moins de 250 salariés qui recrutent un apprenti préparant un diplôme jusqu'au bac (niveaux 3 et 4) : 5 000 € pour la 1re année (economie.gouv.fr)."
+},
+{
+"t": 4,
+"k": "P",
+"q": "Samir reprend après 5 semaines d'arrêt pour accident du travail. Il n'a pas eu de visite de préreprise. Une visite de reprise est-elle obligatoire ?",
+"o": [
+"Non, seulement à partir de 60 jours d'arrêt",
+"Seulement si Samir la demande",
+"Non, seulement en cas de maladie professionnelle",
+"Oui, elle l'est dès 30 jours d'arrêt pour accident du travail"
+],
+"a": 3,
+"e": "Visite de reprise obligatoire après 30 jours d'arrêt pour accident du travail, 60 jours pour une maladie ou un accident non professionnel, après un congé de maternité, et après toute absence pour maladie professionnelle (art. R4624-31)."
+},
+{
+"t": 5,
+"k": "C",
+"q": "Quelle part minimale de la durée du contrat d'apprentissage est consacrée à la formation en CFA ?",
+"o": [
+"15 %",
+"50 %",
+"25 %",
+"10 %"
+],
+"a": 2,
+"e": "La formation en CFA représente au moins 25 % de la durée totale du contrat (Service-Public)."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Laura est en arrêt pour accident du travail depuis 14 mois. Combien de congés payés acquiert-elle pendant son arrêt ?",
+"o": [
+"2 jours par mois, 24 jours au maximum",
+"2,5 jours ouvrables par mois, sans limite de durée",
+"Rien au-delà d'un an d'arrêt",
+"Aucun, l'arrêt suspend le contrat"
+],
+"a": 1,
+"e": "L'arrêt pour accident du travail ou maladie professionnelle est assimilé à du travail effectif, sans limite de durée depuis la loi du 22 avril 2024 (art. L3141-5)."
+},
+{
+"t": 4,
+"k": "C",
+"q": "Sans investigation complémentaire, de combien de temps la CPAM dispose-t-elle pour se prononcer sur le caractère professionnel d'un accident ?",
+"o": [
+"90 jours francs",
+"10 jours francs",
+"120 jours francs",
+"30 jours francs"
+],
+"a": 3,
+"e": "30 jours francs à compter de la réception de la déclaration et du certificat médical initial (art. R441-7 CSS) ; 90 jours francs en cas d'investigation (art. R441-8). Pour une maladie professionnelle : 120 jours francs (art. R461-9)."
+},
+{
+"t": 0,
+"k": "P",
+"q": "Le responsable veut faire travailler Hugo, apprenti de 17 ans, 9 heures par jour pendant les soldes. Est-ce possible ?",
+"o": [
+"Oui, si ses parents donnent leur accord",
+"Oui, la limite est de 10 heures comme pour les majeurs",
+"Non : un salarié de moins de 18 ans ne travaille pas plus de 8 heures par jour ni 35 heures par semaine",
+"Oui, pendant les périodes de forte activité"
+],
+"a": 2,
+"e": "Les jeunes travailleurs de moins de 18 ans sont limités à 8 heures par jour et 35 heures par semaine (art. L3162-1), sauf dérogations très encadrées."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Pour un premier enfant, quelle est la durée du congé de maternité ?",
+"o": [
+"10 semaines après l'accouchement",
+"14 semaines",
+"26 semaines",
+"16 semaines : 6 avant et 10 après l'accouchement"
+],
+"a": 3,
+"e": "16 semaines pour le 1er ou le 2e enfant ; 26 semaines à partir du 3e enfant (art. L1225-17)."
+},
+{
+"t": 6,
+"k": "C",
+"q": "Quand a lieu l'entretien de parcours professionnel de mi-carrière ?",
+"o": [
+"À 50 ans exactement",
+"Dans les 2 mois qui suivent la visite médicale de mi-carrière, vers 45 ans",
+"Dans les 2 ans qui précèdent les 60 ans",
+"Lors du 10e anniversaire d'embauche"
+],
+"a": 1,
+"e": "L'entretien de mi-carrière suit la visite médicale de mi-carrière (autour de 45 ans), sans condition d'ancienneté. Un autre entretien spécifique a lieu dans les 2 ans qui précèdent les 60 ans."
+},
+{
+"t": 3,
+"k": "P",
+"q": "Le fils de Martine, 19 ans, décède. À quels congés a-t-elle droit au minimum ?",
+"o": [
+"5 jours ouvrables",
+"14 jours ouvrables, plus un congé de deuil de 8 jours",
+"3 jours",
+"12 jours ouvrables, sans congé de deuil"
+],
+"a": 1,
+"e": "14 jours ouvrables pour le décès d'un enfant de moins de 25 ans (art. L3142-4), plus le congé de deuil de 8 jours, fractionnable en 2 périodes dans l'année (art. L3142-1-1)."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Quelle période est toujours comprise dans la période de prise des congés payés ?",
+"o": [
+"Du 1er juin au 31 mai",
+"Du 1er janvier au 31 décembre",
+"Du 1er juillet au 31 août",
+"Du 1er mai au 31 octobre"
+],
+"a": 3,
+"e": "La période de prise comprend dans tous les cas la période du 1er mai au 31 octobre (art. L3141-13)."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Quelle est la durée légale minimale du congé pour le mariage ou le PACS du salarié ?",
+"o": [
+"3 jours",
+"4 jours",
+"1 jour",
+"5 jours"
+],
+"a": 1,
+"e": "4 jours pour le mariage ou le PACS du salarié, sans condition d'ancienneté ni perte de salaire (art. L3142-4). La convention collective peut prévoir plus."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Sans aménagement du temps de travail, Malik fait 39 heures la semaine 1 et 31 heures la semaine 2. Combien d'heures supplémentaires a-t-il faites ?",
+"o": [
+"4 heures, compensées par la semaine 2",
+"Aucune, car la moyenne est de 35 heures",
+"4 heures, en semaine 1",
+"8 heures"
+],
+"a": 2,
+"e": "Les heures supplémentaires se décomptent par semaine civile (art. L3121-29). Sans aménagement sur plusieurs semaines, une semaine basse ne compense pas une semaine haute."
+},
+{
+"t": 1,
+"k": "C",
+"q": "À défaut d'accord, quel est le contingent annuel d'heures supplémentaires ?",
+"o": [
+"300 heures par salarié",
+"220 heures par salarié",
+"130 heures par salarié",
+"180 heures par salarié"
+],
+"a": 1,
+"e": "Le contingent réglementaire est de 220 heures par salarié et par an (art. D3121-24)."
+},
+{
+"t": 5,
+"k": "P",
+"q": "Sarah, apprentie en 1re année, fête ses 18 ans le 12 mars. À partir de quand change-t-elle de tranche de salaire ?",
+"o": [
+"Le 1er mars",
+"À la prochaine année de contrat",
+"Le 1er avril",
+"Le 12 mars"
+],
+"a": 2,
+"e": "Le nouveau pourcentage s'applique à partir du 1er jour du mois qui suit l'anniversaire."
+},
+{
+"t": 5,
+"k": "P",
+"q": "Léa, 19 ans, entre en 1re année de BTS en apprentissage. Quel est son salaire minimum ?",
+"o": [
+"53 % du SMIC",
+"43 % du SMIC",
+"100 % du SMIC",
+"27 % du SMIC"
+],
+"a": 1,
+"e": "Tranche 18-20 ans, 1re année : 43 % du SMIC. Le pourcentage dépend de l'âge et de l'année d'exécution du contrat."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Les heures complémentaires effectuées dans la limite du dixième de la durée contractuelle sont majorées de :",
+"o": [
+"50 %",
+"25 %",
+"0 %",
+"10 %"
+],
+"a": 3,
+"e": "+ 10 % dans la limite du dixième ; + 25 % au-delà, sauf accord de branche (art. L3123-21 et L3123-29). Elles ne peuvent pas être remplacées par du repos."
+},
+{
+"t": 4,
+"k": "P",
+"q": "Chloé, 8 mois d'ancienneté, est en arrêt maladie. Sa convention collective ne prévoit rien. A-t-elle droit au complément de salaire légal de l'employeur ?",
+"o": [
+"Oui, après 7 jours de carence",
+"Oui, dès le 1er jour d'arrêt",
+"Non : il faut au moins 1 an d'ancienneté",
+"Oui, si elle a plus de 6 mois d'ancienneté"
+],
+"a": 2,
+"e": "Le maintien de salaire légal suppose 1 an d'ancienneté, avec une carence de 7 jours en maladie (art. L1226-1 et D1226-1). La convention collective peut être plus favorable."
+},
+{
+"t": 6,
+"k": "C",
+"q": "Quel est le rythme de l'entretien de parcours professionnel ?",
+"o": [
+"Dans l'année qui suit l'embauche, puis tous les 4 ans",
+"Tous les ans",
+"Tous les 6 ans",
+"Tous les 2 ans"
+],
+"a": 0,
+"e": "Premier entretien dans la 1re année, puis tous les 4 ans (contre 2 ans auparavant). Un accord peut prévoir un rythme plus fréquent, jamais moins (art. L6315-1)."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Sans accord collectif, quelles majorations s'appliquent aux heures supplémentaires ?",
+"o": [
+"10 % pour toutes les heures",
+"25 % de la 36e à la 43e heure, puis 50 % à partir de la 44e",
+"25 % pour toutes les heures",
+"50 % dès la 36e heure"
+],
+"a": 1,
+"e": "À défaut d'accord : + 25 % pour les 8 premières heures supplémentaires, + 50 % au-delà (art. L3121-36)."
+},
+{
+"t": 0,
+"k": "P",
+"q": "Inès, vendeuse, doit rester près de la caisse pendant sa pause déjeuner pour renseigner les clients. Ce temps est-il du travail effectif ?",
+"o": [
+"Oui, car elle reste à la disposition de l'employeur sans pouvoir vaquer à ses occupations",
+"Seulement si la convention collective le prévoit",
+"Seulement si la pause dure plus de 20 minutes",
+"Non, une pause n'est jamais du travail effectif"
+],
+"a": 0,
+"e": "Est du travail effectif le temps où le salarié est à la disposition de l'employeur, se conforme à ses directives et ne peut pas vaquer librement à ses occupations personnelles (art. L3121-1)."
+},
+{
+"t": 5,
+"k": "C",
+"q": "Dans un contrat de professionnalisation, la formation représente :",
+"o": [
+"Au moins 50 % de la durée",
+"15 à 25 % de la durée du contrat ou de l'action, avec 150 heures au minimum",
+"Au maximum 100 heures",
+"La même part qu'en apprentissage, 25 % au moins"
+],
+"a": 1,
+"e": "15 à 25 % de la durée du CDD ou de l'action de professionnalisation, et au moins 150 heures (Service-Public). Le salarié est accompagné par un tuteur."
+},
+{
+"t": 5,
+"k": "P",
+"q": "Karim, apprenti de 22 ans, occupe un poste dont le minimum conventionnel est supérieur au SMIC. Sur quelle base calcule-t-on son salaire minimum ?",
+"o": [
+"Sur 85 % du minimum conventionnel",
+"Toujours sur le SMIC",
+"Sur le minimum conventionnel, plus favorable, car il a 21 ans ou plus",
+"Sur le salaire de son tuteur"
+],
+"a": 2,
+"e": "À partir de 21 ans, le pourcentage s'applique au salaire minimum conventionnel de l'emploi occupé s'il est plus favorable que le SMIC."
+},
+{
+"t": 3,
+"k": "P",
+"q": "Nora, 4 mois d'ancienneté, demande dans les règles un congé de proche aidant pour s'occuper de sa mère. L'employeur peut-il refuser à cause de son ancienneté ?",
+"o": [
+"Oui, il faut 1 an d'ancienneté",
+"Non, aucune condition d'ancienneté n'est exigée",
+"Oui, il faut 2 ans d'ancienneté",
+"Oui, si l'entreprise compte moins de 50 salariés"
+],
+"a": 1,
+"e": "Le congé de proche aidant est ouvert sans condition d'ancienneté. À défaut d'accord, il dure 3 mois renouvelables, dans la limite d'un an sur toute la carrière. L'AJPA est versée par la Caf ou la MSA."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Clara, à temps partiel, est prévenue la veille qu'elle doit faire des heures complémentaires dans les limites de son contrat. Elle refuse. Est-ce une faute ?",
+"o": [
+"Non, car elle a été prévenue moins de 3 jours avant",
+"Non, mais seulement si le CSE est d'accord",
+"Oui, elle doit accepter dans les limites du contrat",
+"Oui, sauf certificat médical"
+],
+"a": 0,
+"e": "Le refus n'est pas une faute quand le salarié est prévenu moins de 3 jours avant la date prévue (art. L3123-10)."
+},
+{
+"t": 6,
+"k": "C",
+"q": "L'entreprise veut lancer des entretiens annuels d'évaluation. Quelle obligation doit-elle respecter ?",
+"o": [
+"Aucune, car l'entretien d'évaluation est facultatif",
+"Obtenir l'autorisation de l'inspection du travail",
+"Faire signer un avenant au contrat de chaque salarié",
+"Informer les salariés à l'avance des méthodes d'évaluation et, à partir de 50 salariés, consulter le CSE"
+],
+"a": 3,
+"e": "L'entretien d'évaluation n'est pas imposé par la loi, mais le salarié est informé au préalable des méthodes, qui doivent être pertinentes, et les résultats sont confidentiels (art. L1222-2 et L1222-3). Dans les entreprises d'au moins 50 salariés, le CSE est consulté sur ces méthodes (art. L2312-38)."
+},
+{
+"t": 5,
+"k": "P",
+"q": "Apprenti depuis 3 mois, Théo veut démissionner. Que doit-il faire ?",
+"o": [
+"Obtenir l'accord écrit du CFA",
+"Saisir d'abord le médiateur de l'apprentissage, puis informer son employeur au moins 5 jours après",
+"Il ne peut pas démissionner",
+"Envoyer une lettre et partir le jour même"
+],
+"a": 1,
+"e": "Après 45 jours, l'apprenti qui démissionne saisit le médiateur, informe l'employeur au moins 5 jours calendaires après, et la rupture intervient au moins 7 jours calendaires après cette information (art. L6222-18)."
+},
+{
+"t": 3,
+"k": "P",
+"q": "Le grand-père d'Élodie décède. Que prévoit le Code du travail ?",
+"o": [
+"Aucun congé légal : il faut vérifier la convention collective",
+"3 jours de congé",
+"8 jours de congé de deuil",
+"1 jour de congé"
+],
+"a": 0,
+"e": "La loi vise le conjoint, les parents, beaux-parents, frères et sœurs et les enfants, pas les grands-parents. Seule la convention collective peut prévoir un congé."
+},
+{
+"t": 0,
+"k": "C",
+"q": "Quelle est la durée minimale du repos hebdomadaire ?",
+"o": [
+"11 heures consécutives",
+"48 heures consécutives",
+"35 heures consécutives",
+"24 heures consécutives"
+],
+"a": 2,
+"e": "24 heures de repos hebdomadaire s'ajoutent aux 11 heures de repos quotidien, soit 35 heures consécutives, en principe le dimanche (art. L3132-2 et L3132-3)."
+},
+{
+"t": 6,
+"k": "C",
+"q": "Tous les combien d'années l'entretien fait-il un état des lieux récapitulatif du parcours du salarié ?",
+"o": [
+"6 ans",
+"8 ans (le premier peut avoir lieu 7 ans après l'entretien de la 1re année)",
+"4 ans",
+"10 ans"
+],
+"a": 1,
+"e": "L'état des lieux a lieu tous les 8 ans (contre 6 ans auparavant). Il vérifie que le salarié a eu ses entretiens et apprécie s'il a suivi une formation, obtenu une certification ou progressé."
+},
+{
+"t": 4,
+"k": "P",
+"q": "En arrêt maladie avec sorties libres l'après-midi, Chloé part chez sa sœur sans prévenir. Le médecin mandaté par l'employeur trouve porte close à 10 h. Que peut faire l'employeur ?",
+"o": [
+"Licencier Chloé pour faute grave",
+"Suspendre lui-même les IJSS",
+"Interrompre le complément de salaire pour la période qui suit le contrôle",
+"Rien, car le contrôle a eu lieu le matin"
+],
+"a": 2,
+"e": "Le salarié doit indiquer son lieu de repos s'il est différent de son domicile (art. R1226-10). S'il rend le contrôle impossible, l'employeur peut cesser de verser le complément. Les IJSS restent de la compétence de la CPAM, qui reçoit le rapport du médecin sous 48 heures (art. L315-1 CSS)."
+},
+{
+"t": 5,
+"k": "C",
+"q": "Jusqu'à quel âge peut-on, en principe, signer un contrat d'apprentissage ?",
+"o": [
+"29 ans révolus (sans limite pour un travailleur handicapé)",
+"25 ans révolus",
+"Il n'y a aucune limite d'âge",
+"35 ans dans tous les cas"
+],
+"a": 0,
+"e": "L'apprenti a en principe entre 16 et 29 ans révolus. L'âge maximal peut être porté à 35 ans dans certains cas, et il n'y a pas de limite pour une personne reconnue travailleur handicapé (Service-Public)."
+},
+{
+"t": 0,
+"k": "P",
+"q": "Sans accord collectif ni autorisation, le planning de Thomas prévoit 8 h – 21 h avec une heure de pause. Que constatez-vous ?",
+"o": [
+"La durée quotidienne maximale de 10 heures est dépassée",
+"Le planning est conforme, la limite est de 12 heures",
+"Le planning est conforme si Thomas est d'accord",
+"Seule la durée hebdomadaire compte, pas la durée quotidienne"
+],
+"a": 0,
+"e": "Thomas travaille 12 heures. Sans accord ni autorisation de l'inspection du travail, la durée quotidienne maximale est de 10 heures (art. L3121-18)."
+}
+];
+const L=["A","B","C","D"],KIND={C:"Connaissance",P:"Cas pratique"},KEY="gp-bloc2-revision-v1";
+const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
+let set=[],label="",i=0,score=0,answers=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ids:set.map(q=>ALL.indexOf(q)),label,i,score,answers}))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function clear(){try{localStorage.removeItem(KEY)}catch(e){}}
+function home(){
+  prog.style.width='0';count.textContent='';pts.textContent='';
+  const s=load(),resume=s&&s.i>0&&s.i<s.ids.length;
+  const n=t=>ALL.filter(q=>q.t===t).length;
+  stage.innerHTML='<div class="intro"><p>Une seule bonne réponse par question. La correction, avec sa référence, s\'affiche après chaque réponse. Les questions mêlent <strong>connaissances</strong> et <strong>cas pratiques</strong>.</p>'+
+  '<div class="actions" style="justify-content:flex-start">'+(resume?'<button class="btn alt" id="resume">Reprendre ('+esc(s.label)+', question '+(s.i+1)+')</button>':'')+'<button class="btn" id="all">Commencer les 60 questions</button></div>'+
+  '<h2>Ou réviser un seul thème</h2><div class="themes">'+T.map((t,k)=>'<button class="theme" data-t="'+k+'"><span>'+esc(t)+'</span><small>'+n(k)+' questions</small></button>').join('')+'</div></div>';
+  document.getElementById('all').onclick=()=>start(ALL.slice(),"Questionnaire complet");
+  if(resume)document.getElementById('resume').onclick=()=>{set=s.ids.map(x=>ALL[x]);label=s.label;i=s.i;score=s.score;answers=s.answers;show()};
+  stage.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;start(ALL.filter(q=>q.t===t),T[t])});
+}
+function start(list,lab){set=list;label=lab;i=0;score=0;answers=[];save();show()}
+function show(){
+  const it=set[i];
+  prog.style.width=(i/set.length*100)+'%';
+  count.textContent='Question '+(i+1)+' sur '+set.length;
+  pts.textContent=score+' point'+(score>1?'s':'');
+  stage.innerHTML='<div class="tags"><span class="tag">'+esc(T[it.t])+'</span><span class="tag '+it.k+'">'+KIND[it.k]+'</span></div><p class="q">'+esc(it.q)+'</p><div class="opts">'+it.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>').join('')+'</div><div class="fb" id="fb"></div><div class="actions" id="act"><button class="btn ghost" id="quit">Accueil</button></div>';
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+  document.getElementById('quit').onclick=home;
+  stage.querySelector('.opt').focus({preventScroll:true});
+}
+function pick(k){
+  const it=set[i],good=k===it.a;
+  if(good)score++;
+  answers.push(good);
+  stage.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(n===it.a)b.classList.add('ok');else if(n===k)b.classList.add('ko')});
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML='<strong>'+(good?'Bonne réponse !':'Pas tout à fait. La bonne réponse est '+L[it.a]+'.')+'</strong>'+esc(it.e);
+  pts.textContent=score+' point'+(score>1?'s':'');
+  const last=i===set.length-1;
+  i++;save();
+  const act=document.getElementById('act');
+  act.insertAdjacentHTML('beforeend','<button class="btn" id="next">'+(last?'Voir mon résultat':'Question suivante')+'</button>');
+  const n=document.getElementById('next');
+  n.addEventListener('click',()=>{i<set.length?show():end()});
+  n.focus({preventScroll:true});
+}
+function end(){
+  clear();
+  prog.style.width='100%';
+  count.textContent='Terminé · '+label;
+  const n=set.length,r=score/n;
+  const msg=r===1?'Parfait, tout le bloc est maîtrisé.':r>=0.75?'Très bien : relisez les points manqués ci-dessous.':r>=0.5?'C\'est un bon début : revoyez les thèmes en rouge.':'Reprenez les supports des thèmes en rouge, puis refaites le QCM.';
+  const by=T.map((t,k)=>{const idx=set.map((q,j)=>q.t===k?j:-1).filter(j=>j>=0);return{t,tot:idx.length,ok:idx.filter(j=>answers[j]).length}}).filter(x=>x.tot);
+  const miss=set.map((q,j)=>answers[j]?'':'<li>'+esc(q.q)+'<br><strong>Réponse : '+esc(q.o[q.a])+'</strong></li>').join('');
+  stage.innerHTML='<div class="result"><p>Votre score</p><div class="score">'+score+' / '+n+'</div><p>'+msg+'</p>'+
+  (by.length>1?'<ul class="bytheme">'+by.map(x=>'<li class="'+(x.ok/x.tot<0.5?'low':'')+'"><span>'+esc(x.t)+'</span><strong>'+x.ok+' / '+x.tot+'</strong></li>').join('')+'</ul>':'')+
+  (miss?'<h2>Questions à revoir</h2><ul class="recap">'+miss+'</ul>':'')+
+  '<div class="actions" style="justify-content:center"><button class="btn alt" id="again">Recommencer</button><button class="btn ghost" id="back">Accueil</button></div></div>';
+  document.getElementById('again').onclick=()=>start(set,label);
+  document.getElementById('back').onclick=home;
+}
+home();
+}
+</script>
+</body>
+</html>
