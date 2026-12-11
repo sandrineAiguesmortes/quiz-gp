@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM 3 · Attirer, recruter et intégrer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Même charte que les autres QCM du dépôt. Questions à une ou plusieurs réponses : pour les secondes, on coche puis on valide. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#121a24);--card:light-dark(#ffffff,#1b2633);--ink:light-dark(#1b2b4b,#e8eef6);
+--muted:light-dark(#5a6275,#a9b4c4);--blue:light-dark(#3e6a99,#8fb3dc);--blueSoft:light-dark(#e7f0f9,#22344a);
+--green:light-dark(#4e8a3e,#9fd08b);--greenSoft:light-dark(#eef7e7,#1f3324);--red:light-dark(#a3413a,#f0a39c);--redSoft:light-dark(#fbeceb,#3a2221);--line:light-dark(#d5e1ee,#2c3c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--blue)}
+header p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.bar{height:10px;border-radius:5px;background:var(--blueSoft);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(30,60,100,.45);border:1px solid var(--line)}
+.q{font-size:clamp(20px,3.6vw,25px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-weight:800}
+.opt.ok{background:var(--greenSoft);border-color:var(--green)}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.ko{background:var(--redSoft);border-color:var(--red)}
+.opt.ko b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--greenSoft)}.fb.bad{background:var(--redSoft)}
+.fb strong{display:block;margin-bottom:4px}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 22px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--green)}
+.result{text-align:center}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--blue);margin:10px 0}
+.result p{margin:0 0 8px}
+.recap{text-align:left;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.recap li{padding:10px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.recap li.k{background:var(--redSoft)}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.opt.sel{border-color:var(--blue);background:var(--card)}
+.opt.sel b{background:var(--blue);color:#fff}
+.opt.miss{border-color:var(--green);border-style:dashed}
+.hint{font-size:14px;font-weight:800;color:var(--green);margin:-10px 0 16px}
+.btn[disabled]{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QCM 3 · Attirer, recruter et intégrer</h1>
+    <p>Bachelor RRH · Bloc 2 · 20 questions, à une ou plusieurs réponses.</p>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="meta"><span id="count"></span><span id="pts"></span></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Sources : Code du travail et textes cités dans les explications. Support de Sandrine Lefebvre, à jour décembre 2026.</footer>
+</div>
+<script>
+{
+const Q=[{"q":"Quelles sont les trois composantes de la marque employeur ?","m":false,"o":["Identité, réputation, communication","Salaire, avantages, primes","Recrutement, intégration, départ","Logo, slogan, site carrière"],"a":[0],"e":"Elles forment un système : si l’une est défaillante, les deux autres en souffrent."},
+{"q":"L’identité employeur correspond à :","m":false,"o":["Ce que le marché pense de l’entreprise","La réalité vécue par les salariés","Les messages publicitaires","Le nombre de candidatures"],"a":[1],"e":"Valeurs, management, pratiques RH, conditions de travail."},
+{"q":"Quelles sources alimentent l’audit de marque employeur ?","m":true,"o":["Le baromètre social","Les avis en ligne","Le benchmark des employeurs comparables","Le cours de bourse"],"a":[0,1,2],"e":"Écoute interne, écoute externe, benchmark."},
+{"q":"Dans quel ordre agir ?","m":false,"o":["Communiquer, puis auditer","Auditer, traiter les faiblesses, puis communiquer","Recruter, puis auditer","Communiquer sans auditer"],"a":[1],"e":"On ne promet pas ce que l’organisation ne tient pas."},
+{"q":"Quelles sont des dimensions de la proposition de valeur employeur ?","m":true,"o":["Rémunération et avantages","Développement et carrière","Culture et valeurs","Chiffre d’affaires"],"a":[0,1,2],"e":"Avec environnement de travail et réputation et sens."},
+{"q":"Le « test du différenciateur » consiste à se demander :","m":false,"o":["Le message est-il court ?","Un concurrent pourrait-il dire la même chose ?","Le message est-il traduit ?","Le logo est-il visible ?"],"a":[1],"e":"Une promesse que tout le monde peut faire ne différencie pas."},
+{"q":"Quelle est souvent la source de candidatures la plus efficace ?","m":false,"o":["Les sites d’emploi généralistes","La cooptation","Les candidatures spontanées","Les salons"],"a":[1],"e":"À vérifier dans les données de chaque organisation."},
+{"q":"« Faire agir » correspond à un objectif de communication :","m":false,"o":["Cognitif","Affectif","Conatif","Financier"],"a":[2],"e":"Faire savoir (cognitif), faire aimer (affectif), faire agir (conatif)."},
+{"q":"Qu’est-ce qui doit justifier le choix d’un canal ?","m":false,"o":["La mode","Sa pertinence pour la cible visée","Son coût seul","L’habitude"],"a":[1],"e":"Ex. réseaux sociaux pour de jeunes diplômés."},
+{"q":"Quelles mentions sont interdites dans une offre d’emploi ?","m":true,"o":["« 25-35 ans »","« Femme de préférence »","« H/F »","« Bonne présentation exigée »"],"a":[0,1,3],"e":"Âge, sexe, apparence physique : critères prohibés."},
+{"q":"Un entretien structuré repose sur :","m":false,"o":["Des questions improvisées","Les mêmes questions et la même grille pour tous","Le ressenti du recruteur","Un test unique"],"a":[1],"e":"Il garantit l’équité et la comparaison."},
+{"q":"Avant un test de recrutement, le candidat doit :","m":false,"o":["Payer le test","Être informé à l’avance de la méthode","Signer un contrat","Fournir un certificat médical"],"a":[1],"e":"C. trav., art. L. 1221-8 ; les résultats sont confidentiels."},
+{"q":"Les méthodes d’évaluation des candidats doivent être :","m":false,"o":["Gratuites","Pertinentes au regard de la finalité poursuivie","Identiques dans toutes les entreprises","Validées par l’inspection du travail"],"a":[1],"e":"Art. L. 1221-8."},
+{"q":"Quelles questions sont interdites en entretien ?","m":true,"o":["Avez-vous des enfants ?","Êtes-vous syndiqué ?","Quelle expérience avez-vous de ce logiciel ?","Pratiquez-vous une religion ?"],"a":[0,1,3],"e":"Sans lien direct et nécessaire avec l’emploi."},
+{"q":"Quelle peine encourt l’auteur d’une discrimination à l’embauche ?","m":false,"o":["Une simple amende de 750 €","Jusqu’à 3 ans d’emprisonnement et 45 000 € d’amende","Aucune","Un avertissement"],"a":[1],"e":"C. pénal, art. 225-2."},
+{"q":"Combien de temps conserver le CV d’un candidat non retenu, selon la CNIL ?","m":false,"o":["6 mois","2 ans au plus après le dernier contact, candidat informé","10 ans","Sans limite"],"a":[1],"e":"Sauf demande de suppression."},
+{"q":"Qui doit être informé des méthodes de recrutement ?","m":true,"o":["Les candidats","Le CSE","La presse","Les clients"],"a":[0,1],"e":"Art. L. 1221-8 et L. 2312-38."},
+{"q":"Quels éléments composent un parcours d’intégration ?","m":true,"o":["Un tuteur ou un parrain","Des points de suivi réguliers","Une formation aux outils","Une période sans aucun contact"],"a":[0,1,2],"e":"Accueil, formalités, formation, tutorat, objectifs, suivi, cohésion."},
+{"q":"À partir de quel effectif un référent handicap est-il obligatoire ?","m":false,"o":["11 salariés","50 salariés","250 salariés","1 000 salariés"],"a":[2],"e":"C. trav., art. L. 5213-6-1."},
+{"q":"Pour intégrer une personne en situation de handicap, quels acteurs peuvent appuyer l’employeur ?","m":true,"o":["Le médecin du travail","Cap emploi","L’Agefiph","Le service des impôts"],"a":[0,1,2],"e":"Et les aménagements sont revus à chaque transformation."}];
+
+const L=["A","B","C","D"];
+const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
+let i=0,score=0,answers=[],sel=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(){
+  const it=Q[i];sel=[];
+  prog.style.width=(i/Q.length*100)+'%';
+  count.textContent='Question '+(i+1)+' sur '+Q.length;
+  pts.textContent=score+' point'+(score>1?'s':'');
+  stage.innerHTML='<p class="q">'+esc(it.q)+'</p>'+(it.m?'<p class="hint">Plusieurs réponses possibles : cochez puis validez.</p>':'')+'<div class="opts">'+it.o.map((t,k)=>'<button class="opt" data-k="'+k+'"'+(it.m?' aria-pressed="false"':'')+'><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>').join('')+'</div><div class="fb" id="fb"></div><div class="actions" id="act">'+(it.m?'<button class="btn" id="ok" disabled>Valider</button>':'')+'</div>';
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;
+    if(!it.m){check([k]);return}
+    sel=sel.includes(k)?sel.filter(x=>x!==k):sel.concat(k);b.classList.toggle('sel');b.setAttribute('aria-pressed',sel.includes(k));
+    document.getElementById('ok').disabled=!sel.length}));
+  if(it.m)document.getElementById('ok').addEventListener('click',()=>check(sel));
+  stage.querySelector('.opt').focus({preventScroll:true});
+}
+function check(ch){
+  const it=Q[i],good=ch.length===it.a.length&&ch.every(k=>it.a.includes(k));
+  if(good)score++;
+  answers.push(good);
+  stage.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;b.classList.remove('sel');
+    if(it.a.includes(n))b.classList.add(ch.includes(n)?'ok':'miss','ok');else if(ch.includes(n))b.classList.add('ko')});
+  const fb=document.getElementById('fb'),bonnes=it.a.map(k=>L[k]).join(', ');
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML='<strong>'+(good?'Bonne réponse !':'Pas tout à fait. '+(it.a.length>1?'Les bonnes réponses sont ':'La bonne réponse est ')+bonnes+'.')+'</strong>'+esc(it.e);
+  pts.textContent=score+' point'+(score>1?'s':'');
+  const last=i===Q.length-1;
+  document.getElementById('act').innerHTML='<button class="btn" id="next">'+(last?'Voir mon résultat':'Question suivante')+'</button>';
+  const n=document.getElementById('next');
+  n.addEventListener('click',()=>{i++;i<Q.length?show():end()});
+  n.focus({preventScroll:true});
+}
+function end(){
+  prog.style.width='100%';
+  count.textContent='Terminé';
+  const n=Q.length,msg=score===n?'Parfait, la séance est maîtrisée.':score>=n*0.75?'Très bien : relisez les points manqués ci-dessous.':score>=n*0.5?'C\'est un bon début : revoyez les diapositives « À retenir ».':'Reprenez le support de la séance, puis refaites le QCM.';
+  stage.innerHTML='<div class="result"><p>Votre score</p><div class="score">'+score+' / '+n+'</div><p>'+msg+'</p><ul class="recap">'+Q.map((it,k)=>'<li class="'+(answers[k]?'':'k')+'">'+(k+1)+'. '+(answers[k]?'Réussie':'À revoir')+' : '+it.a.map(x=>esc(it.o[x])).join(' ; ')+'</li>').join('')+'</ul><div class="actions" style="justify-content:center"><button class="btn alt" id="again">Recommencer</button></div></div>';
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;answers=[];show()});
+}
+show();
+}
+</script>
+</body>
+</html>

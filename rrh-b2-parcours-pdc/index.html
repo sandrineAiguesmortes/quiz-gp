@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM 4 · Parcours, mobilité et plan de développement des compétences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Même charte que les autres QCM du dépôt. Questions à une ou plusieurs réponses : pour les secondes, on coche puis on valide. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#121a24);--card:light-dark(#ffffff,#1b2633);--ink:light-dark(#1b2b4b,#e8eef6);
+--muted:light-dark(#5a6275,#a9b4c4);--blue:light-dark(#3e6a99,#8fb3dc);--blueSoft:light-dark(#e7f0f9,#22344a);
+--green:light-dark(#4e8a3e,#9fd08b);--greenSoft:light-dark(#eef7e7,#1f3324);--red:light-dark(#a3413a,#f0a39c);--redSoft:light-dark(#fbeceb,#3a2221);--line:light-dark(#d5e1ee,#2c3c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--blue)}
+header p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.bar{height:10px;border-radius:5px;background:var(--blueSoft);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(30,60,100,.45);border:1px solid var(--line)}
+.q{font-size:clamp(20px,3.6vw,25px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-weight:800}
+.opt.ok{background:var(--greenSoft);border-color:var(--green)}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.ko{background:var(--redSoft);border-color:var(--red)}
+.opt.ko b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--greenSoft)}.fb.bad{background:var(--redSoft)}
+.fb strong{display:block;margin-bottom:4px}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 22px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--green)}
+.result{text-align:center}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--blue);margin:10px 0}
+.result p{margin:0 0 8px}
+.recap{text-align:left;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.recap li{padding:10px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.recap li.k{background:var(--redSoft)}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.opt.sel{border-color:var(--blue);background:var(--card)}
+.opt.sel b{background:var(--blue);color:#fff}
+.opt.miss{border-color:var(--green);border-style:dashed}
+.hint{font-size:14px;font-weight:800;color:var(--green);margin:-10px 0 16px}
+.btn[disabled]{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QCM 4 · Parcours, mobilité et plan de développement des compétences</h1>
+    <p>Bachelor RRH · Bloc 2 · 20 questions, à une ou plusieurs réponses.</p>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="meta"><span id="count"></span><span id="pts"></span></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Sources : Code du travail et textes cités dans les explications. Support de Sandrine Lefebvre, à jour décembre 2026.</footer>
+</div>
+<script>
+{
+const Q=[{"q":"L’entretien de parcours professionnel porte sur :","m":false,"o":["L’évaluation du travail de l’année","Les perspectives d’évolution du salarié","Les sanctions","La rémunération variable"],"a":[1],"e":"Il ne juge pas le travail accompli."},
+{"q":"À quelle périodicité a lieu l’entretien de parcours professionnel ?","m":false,"o":["Tous les ans","Tous les 2 ans","Tous les 4 ans, après un premier entretien dans l’année suivant l’embauche","Tous les 6 ans"],"a":[2],"e":"Loi du 24 octobre 2025."},
+{"q":"L’état des lieux récapitulatif a lieu :","m":false,"o":["Tous les 6 ans","Tous les 8 ans, le premier pouvant avoir lieu 7 ans après le premier entretien","Tous les 10 ans","À la demande du salarié"],"a":[1],"e":"C. trav., art. L. 6315-1, II."},
+{"q":"Quels entretiens renforcés sont liés à l’âge ?","m":true,"o":["Après la visite médicale de mi-carrière","Dans les 2 ans précédant les 60 ans","À 30 ans","À 50 ans"],"a":[0,1],"e":"Mi-carrière et fin de carrière."},
+{"q":"Montant de l’abondement correctif du CPF (50 salariés et plus) ?","m":false,"o":["500 €","1 500 €","3 000 €","5 000 €"],"a":[2],"e":"Si, sur 8 ans, ni les entretiens ni une formation non obligatoire."},
+{"q":"Les critères de mobilité interne doivent être :","m":false,"o":["Laissés à l’appréciation du manager","Clairs, mesurables et fondés sur des grilles de compétences","Secrets","Liés à l’ancienneté seule"],"a":[1],"e":"Grilles de compétences, évaluation du potentiel."},
+{"q":"Quelles formalités accompagnent une mobilité interne ?","m":true,"o":["Un avenant au contrat","Une période probatoire si les fonctions changent","Une formation d’adaptation si besoin","Une démission préalable"],"a":[0,1,2],"e":"La démission n’a pas lieu d’être."},
+{"q":"Quels sont des leviers du plan d’action GEPP ?","m":true,"o":["La mobilité interne","L’alternance","La transmission des savoirs et le tutorat","Le licenciement disciplinaire"],"a":[0,1,2],"e":"Sept leviers : recrutement, formation, mobilité interne, alternance, transmission, recours externe, dispositifs de reconversion."},
+{"q":"Une compétence critique est détenue par une seule personne qui part dans 18 mois. Levier prioritaire ?","m":false,"o":["Le recours externe","La transmission des savoirs","L’alternance","Aucun"],"a":[1],"e":"Sécuriser par la transmission, à inscrire au planning."},
+{"q":"Quelle question fait partie des sept questions pour choisir une action ?","m":true,"o":["Quelle conséquence si l’on n’agit pas ?","Existe-t-il une alternative moins coûteuse au même effet ?","Quel est son délai de production d’effet ?","Le prestataire est-il sympathique ?"],"a":[0,1,2],"e":"Écart, criticité, urgence, coût, délai, alternative, conséquence."},
+{"q":"Depuis quand la période de reconversion est-elle en vigueur ?","m":false,"o":["1er janvier 2025","26 octobre 2025","1er février 2026","1er octobre 2026"],"a":[2],"e":"Décrets du 28 janvier 2026."},
+{"q":"Quels dispositifs la période de reconversion remplace-t-elle ?","m":true,"o":["La Pro-A","Transitions collectives","Le CPF","La VAE"],"a":[0,1],"e":"Le CPF et la VAE existent toujours."},
+{"q":"La prise en charge de la rémunération et des frais annexes d’une période de reconversion suppose :","m":false,"o":["Rien de particulier","Un accord collectif ou, le cas échéant, une décision unilatérale de l’employeur","L’accord de France Travail","Une VAE préalable"],"a":[1],"e":"Nuance importante pour le financement."},
+{"q":"Un bilan de compétences peut-il être imposé au salarié ?","m":false,"o":["Oui, s’il est inscrit au plan","Non, il faut son consentement","Oui, après 45 ans","Oui, en cas d’inaptitude"],"a":[1],"e":"C. trav., art. L. 6313-4."},
+{"q":"À défaut d’accord collectif, une action non obligatoire peut se dérouler hors temps de travail :","m":false,"o":["Sans limite","Avec l’accord écrit du salarié, dans la limite de 30 heures par an","Avec l’accord oral du manager","Jamais"],"a":[1],"e":"C. trav., art. L. 6321-6."},
+{"q":"Quel est le niveau 3 du modèle de Kirkpatrick ?","m":false,"o":["La satisfaction","L’apprentissage","Le comportement : l’application au poste","Les résultats"],"a":[2],"e":"Évalué à froid, quelques mois après."},
+{"q":"Quelles mentions figurent dans une convention de formation ?","m":true,"o":["L’objectif et le contenu","La durée et la période de réalisation","Le prix et les modalités de règlement","La situation familiale du stagiaire"],"a":[0,1,2],"e":"C. trav., art. L. 6353-1 et D. 6353-1."},
+{"q":"Pour accéder aux fonds publics ou mutualisés, un organisme de formation doit être :","m":false,"o":["Agréé par le CSE","Certifié Qualiopi","Inscrit au registre du commerce uniquement","Situé dans la région"],"a":[1],"e":"Depuis le 1er janvier 2022."},
+{"q":"L’OPCO finance le plan de développement des compétences :","m":false,"o":["De toutes les entreprises","Des entreprises de moins de 50 salariés","Des entreprises de plus de 300 salariés","Jamais"],"a":[1],"e":"Au-delà : alternance, période de reconversion sous conditions."},
+{"q":"« Taux d’entretiens de parcours réalisés » est un indicateur :","m":false,"o":["De moyens","De résultat","D’impact","Financier"],"a":[0],"e":"Il mesure ce que l’on met en œuvre."}];
+
+const L=["A","B","C","D"];
+const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
+let i=0,score=0,answers=[],sel=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(){
+  const it=Q[i];sel=[];
+  prog.style.width=(i/Q.length*100)+'%';
+  count.textContent='Question '+(i+1)+' sur '+Q.length;
+  pts.textContent=score+' point'+(score>1?'s':'');
+  stage.innerHTML='<p class="q">'+esc(it.q)+'</p>'+(it.m?'<p class="hint">Plusieurs réponses possibles : cochez puis validez.</p>':'')+'<div class="opts">'+it.o.map((t,k)=>'<button class="opt" data-k="'+k+'"'+(it.m?' aria-pressed="false"':'')+'><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>').join('')+'</div><div class="fb" id="fb"></div><div class="actions" id="act">'+(it.m?'<button class="btn" id="ok" disabled>Valider</button>':'')+'</div>';
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;
+    if(!it.m){check([k]);return}
+    sel=sel.includes(k)?sel.filter(x=>x!==k):sel.concat(k);b.classList.toggle('sel');b.setAttribute('aria-pressed',sel.includes(k));
+    document.getElementById('ok').disabled=!sel.length}));
+  if(it.m)document.getElementById('ok').addEventListener('click',()=>check(sel));
+  stage.querySelector('.opt').focus({preventScroll:true});
+}
+function check(ch){
+  const it=Q[i],good=ch.length===it.a.length&&ch.every(k=>it.a.includes(k));
+  if(good)score++;
+  answers.push(good);
+  stage.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;b.classList.remove('sel');
+    if(it.a.includes(n))b.classList.add(ch.includes(n)?'ok':'miss','ok');else if(ch.includes(n))b.classList.add('ko')});
+  const fb=document.getElementById('fb'),bonnes=it.a.map(k=>L[k]).join(', ');
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML='<strong>'+(good?'Bonne réponse !':'Pas tout à fait. '+(it.a.length>1?'Les bonnes réponses sont ':'La bonne réponse est ')+bonnes+'.')+'</strong>'+esc(it.e);
+  pts.textContent=score+' point'+(score>1?'s':'');
+  const last=i===Q.length-1;
+  document.getElementById('act').innerHTML='<button class="btn" id="next">'+(last?'Voir mon résultat':'Question suivante')+'</button>';
+  const n=document.getElementById('next');
+  n.addEventListener('click',()=>{i++;i<Q.length?show():end()});
+  n.focus({preventScroll:true});
+}
+function end(){
+  prog.style.width='100%';
+  count.textContent='Terminé';
+  const n=Q.length,msg=score===n?'Parfait, la séance est maîtrisée.':score>=n*0.75?'Très bien : relisez les points manqués ci-dessous.':score>=n*0.5?'C\'est un bon début : revoyez les diapositives « À retenir ».':'Reprenez le support de la séance, puis refaites le QCM.';
+  stage.innerHTML='<div class="result"><p>Votre score</p><div class="score">'+score+' / '+n+'</div><p>'+msg+'</p><ul class="recap">'+Q.map((it,k)=>'<li class="'+(answers[k]?'':'k')+'">'+(k+1)+'. '+(answers[k]?'Réussie':'À revoir')+' : '+it.a.map(x=>esc(it.o[x])).join(' ; ')+'</li>').join('')+'</ul><div class="actions" style="justify-content:center"><button class="btn alt" id="again">Recommencer</button></div></div>';
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;answers=[];show()});
+}
+show();
+}
+</script>
+</body>
+</html>
