@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM Séance 9 · Les documents de fin de contrat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bienveillant, clair, pour apprenants en formation paie
+   IDEA: une fiche-question de révision qu'on retourne pour lire la réponse
+   PICTURE: la carte-question elle-même, grande, avec ses trois choix
+   COLOUR and TYPE: bleu doux et vert du logo, fond très clair ; Nunito Sans
+   LAYOUT: une colonne, une question à la fois, barre de progression en haut */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#121a24);--card:light-dark(#ffffff,#1b2633);--ink:light-dark(#1b2b4b,#e8eef6);
+--muted:light-dark(#5a6275,#a9b4c4);--blue:light-dark(#3e6a99,#8fb3dc);--blueSoft:light-dark(#e7f0f9,#22344a);
+--green:light-dark(#4e8a3e,#9fd08b);--greenSoft:light-dark(#eef7e7,#1f3324);--red:light-dark(#a3413a,#f0a39c);--redSoft:light-dark(#fbeceb,#3a2221);--line:light-dark(#d5e1ee,#2c3c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--blue)}
+header p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.bar{height:10px;border-radius:5px;background:var(--blueSoft);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(30,60,100,.45);border:1px solid var(--line)}
+.q{font-size:clamp(20px,3.6vw,25px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-weight:800}
+.opt.ok{background:var(--greenSoft);border-color:var(--green)}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.ko{background:var(--redSoft);border-color:var(--red)}
+.opt.ko b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--greenSoft)}.fb.bad{background:var(--redSoft)}
+.fb strong{display:block;margin-bottom:4px}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 22px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--green)}
+.result{text-align:center}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--blue);margin:10px 0}
+.result p{margin:0 0 8px}
+.recap{text-align:left;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.recap li{padding:10px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.recap li.k{background:var(--redSoft)}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QCM · Les documents de fin de contrat</h1>
+    <p>Bloc 3 · Séance 9 · 20 questions, une seule bonne réponse par question.</p>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="meta"><span id="count"></span><span id="pts"></span></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Sources : Code du travail et <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F21789">Service-public.fr</a>. Support de Sandrine Lefebvre, à jour décembre 2026.</footer>
+</div>
+<script>
+{
+const Q=[
+ {"q": "À la fin du contrat, l'employeur remet obligatoirement au salarié :", "o": ["une lettre de recommandation", "un certificat de travail, un reçu pour solde de tout compte et une attestation France Travail", "un avis d'imposition"], "a": 1, "e": "Code du travail numérique et Service-public (F21789) : ces trois documents sont dus quelle que soit l'origine de la rupture."},
+ {"q": "Les documents de fin de contrat sont dus :", "o": ["quel que soit le mode de rupture", "seulement en cas de licenciement", "seulement à la fin d'un CDI"], "a": 0, "e": "Service-public (F87 et F21789) : démission, licenciement, rupture conventionnelle, fin de CDD… les documents sont toujours remis."},
+ {"q": "Les documents de fin de contrat sont remis :", "o": ["le jour de l'entretien préalable", "un mois après le départ", "à la fin du contrat, c'est-à-dire à la fin du préavis"], "a": 2, "e": "Service-public (F21789) : à la fin du préavis, même s'il n'est pas effectué."},
+ {"q": "Si le préavis n'est pas effectué, les documents :", "o": ["peuvent être remis dès le départ effectif du salarié", "ne peuvent jamais être remis avant la fin du préavis", "sont envoyés à France Travail uniquement"], "a": 0, "e": "Service-public (F21789)."},
+ {"q": "On dit que les documents de fin de contrat sont « quérables » :", "o": ["l'employeur doit les envoyer en recommandé", "l'employeur les tient à disposition du salarié dans l'entreprise", "le salarié doit les demander par écrit au CSE"], "a": 1, "e": "Service-public (F87, F86, F21789) : l'employeur n'a pas l'obligation de les envoyer."},
+ {"q": "Le certificat de travail mentionne obligatoirement :", "o": ["le motif de la rupture", "le montant du dernier salaire", "les dates d'entrée et de sortie, et les emplois occupés avec leurs périodes"], "a": 2, "e": "Art. D1234-6 et Service-public (F87)."},
+ {"q": "Le certificat de travail mentionne aussi :", "o": ["l'avis de l'employeur sur le salarié", "le maintien à titre gratuit de la couverture santé et prévoyance", "le nombre d'absences"], "a": 1, "e": "Service-public (F87) et art. L911-8 du Code de la sécurité sociale : c'est la portabilité."},
+ {"q": "Sur le certificat de travail, la clause de non-concurrence :", "o": ["ne doit pas être mentionnée", "doit obligatoirement figurer", "doit être recopiée en entier"], "a": 0, "e": "Service-public (F87) : sont interdites les mentions discriminatoires, pouvant nuire au salarié, ou sur l'existence d'une clause de non-concurrence."},
+ {"q": "Une salariée a occupé deux emplois dans l'entreprise. Le certificat indique :", "o": ["seulement le dernier emploi", "seulement le premier emploi", "les deux emplois et la période de chacun"], "a": 2, "e": "Art. D1234-6 : la nature du ou des emplois occupés et les périodes correspondantes."},
+ {"q": "En cas de décès du salarié, le certificat de travail est remis :", "o": ["à France Travail", "à ses héritiers ou ayants droit", "à personne"], "a": 1, "e": "Service-public (F87)."},
+ {"q": "L'absence de remise du certificat de travail expose l'employeur à :", "o": ["une amende de 750 € et, en cas de préjudice, des dommages-intérêts", "aucune sanction", "la nullité de la rupture"], "a": 0, "e": "Service-public (F87) et art. R1238-3."},
+ {"q": "Le solde de tout compte :", "o": ["calcule les droits au chômage", "fait l'inventaire des sommes versées à la rupture du contrat", "remplace le dernier bulletin de paie"], "a": 1, "e": "Art. L1234-20 et Service-public (F86) : c'est un inventaire, pas un calcul."},
+ {"q": "Le reçu pour solde de tout compte est établi en :", "o": ["1 exemplaire conservé par l'employeur", "3 exemplaires", "2 exemplaires, dont un remis au salarié"], "a": 2, "e": "Art. D1234-7 et Service-public (F86)."},
+ {"q": "Une somme inconnue à la date de rupture, comme une prime d'intéressement :", "o": ["n'a pas à figurer sur le solde de tout compte", "doit être estimée sur le reçu", "rend le reçu nul"], "a": 0, "e": "Service-public (F86)."},
+ {"q": "Le salarié est-il obligé de signer le reçu pour solde de tout compte ?", "o": ["Oui, sinon il ne reçoit pas ses sommes", "Non, la signature est facultative", "Oui, sous peine d'amende"], "a": 1, "e": "Service-public (F86) : aucune sanction, et l'employeur ne peut pas retenir les sommes dues."},
+ {"q": "Le salarié a signé le reçu. Il peut le dénoncer :", "o": ["dans les 15 jours", "jamais", "dans les 6 mois suivant la signature"], "a": 2, "e": "Art. L1234-20 et Service-public (F86)."},
+ {"q": "La dénonciation du reçu pour solde de tout compte se fait :", "o": ["par lettre recommandée adressée à l'employeur", "par un simple appel", "par un message au CSE"], "a": 0, "e": "Art. D1234-8 et Service-public (F86) : lettre recommandée avec avis de réception."},
+ {"q": "Un reçu signé et non dénoncé dans les 6 mois :", "o": ["est libératoire pour toutes les sommes, même non inscrites", "devient libératoire pour les sommes qui y sont inscrites", "n'a aucun effet"], "a": 1, "e": "Art. L1234-20 et Code du travail numérique : l'effet libératoire ne concerne pas les sommes absentes du reçu."},
+ {"q": "L'attestation employeur est transmise à France Travail :", "o": ["par le salarié lui-même", "par l'URSSAF", "par la DSN, avec le signalement de fin de contrat de travail unique (FCTU)"], "a": 2, "e": "France Travail et net-entreprises : la transmission passe par la DSN ; un exemplaire signé est remis au salarié."},
+ {"q": "L'attestation France Travail comporte un motif de rupture inexact :", "o": ["le salarié demande la correction, puis saisit les prud'hommes si besoin", "le salarié doit la corriger lui-même", "rien ne peut être fait"], "a": 0, "e": "Service-public (F2867)."}
+];
+const L=["A","B","C"];
+const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
+let i=0,score=0,answers=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(){
+  const it=Q[i];
+  prog.style.width=(i/Q.length*100)+'%';
+  count.textContent='Question '+(i+1)+' sur '+Q.length;
+  pts.textContent=score+' point'+(score>1?'s':'');
+  stage.innerHTML='<p class="q">'+esc(it.q)+'</p><div class="opts">'+it.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>').join('')+'</div><div class="fb" id="fb"></div><div class="actions" id="act"></div>';
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+  stage.querySelector('.opt').focus({preventScroll:true});
+}
+function pick(k){
+  const it=Q[i],good=k===it.a;
+  if(good)score++;
+  answers.push(good);
+  stage.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(n===it.a)b.classList.add('ok');else if(n===k)b.classList.add('ko')});
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML='<strong>'+(good?'Bonne réponse !':'Pas tout à fait. La bonne réponse est '+L[it.a]+'.')+'</strong>'+esc(it.e);
+  pts.textContent=score+' point'+(score>1?'s':'');
+  const last=i===Q.length-1;
+  document.getElementById('act').innerHTML='<button class="btn" id="next">'+(last?'Voir mon résultat':'Question suivante')+'</button>';
+  const n=document.getElementById('next');
+  n.addEventListener('click',()=>{i++;i<Q.length?show():end()});
+  n.focus({preventScroll:true});
+}
+function end(){
+  prog.style.width='100%';
+  count.textContent='Terminé';
+  const n=Q.length,msg=score===n?'Parfait, toutes les procédures sont maîtrisées.':score>=n*0.75?'Très bien : relisez les points manqués ci-dessous.':score>=n*0.5?'C\'est un bon début : revoyez les fiches « À retenir ».':'Reprenez le cours page par page, puis refaites le QCM.';
+  stage.innerHTML='<div class="result"><p>Votre score</p><div class="score">'+score+' / '+Q.length+'</div><p>'+msg+'</p><ul class="recap">'+Q.map((it,n)=>'<li class="'+(answers[n]?'':'k')+'">'+(n+1)+'. '+(answers[n]?'Réussie':'À revoir')+' : '+esc(it.o[it.a])+'</li>').join('')+'</ul><div class="actions" style="justify-content:center"><button class="btn alt" id="again">Recommencer</button></div></div>';
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;answers=[];show()});
+}
+show();
+}
+</script>
+</body>
+</html>
