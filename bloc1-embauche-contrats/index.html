@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM Bloc 1 · Embauche, CDD, intérim et période d'essai · Gestionnaire de paie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Même charte que les autres QCM du dépôt : bleu doux et vert du logo, fond clair, Nunito Sans.
+   Une question à la fois, étiquette du thème et du type (connaissance / cas pratique). */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#121a24);--card:light-dark(#ffffff,#1b2633);--ink:light-dark(#1b2b4b,#e8eef6);
+--muted:light-dark(#5a6275,#a9b4c4);--blue:light-dark(#3e6a99,#8fb3dc);--blueSoft:light-dark(#e7f0f9,#22344a);
+--green:light-dark(#4e8a3e,#9fd08b);--greenSoft:light-dark(#eef7e7,#1f3324);--red:light-dark(#a3413a,#f0a39c);--redSoft:light-dark(#fbeceb,#3a2221);
+--sun:light-dark(#b86a12,#f2c27a);--sunSoft:light-dark(#fdf1e2,#3a2c18);--line:light-dark(#d5e1ee,#2c3c50)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--blue)}
+header p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.bar{height:10px;border-radius:5px;background:var(--blueSoft);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(30,60,100,.45);border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--blueSoft);color:var(--blue)}
+.tag.P{background:var(--sunSoft);color:var(--sun)}
+.tag.C{background:var(--greenSoft);color:var(--green)}
+.q{font-size:clamp(20px,3.6vw,24px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible,.theme:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-weight:800}
+.opt.ok{background:var(--greenSoft);border-color:var(--green)}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.ko{background:var(--redSoft);border-color:var(--red)}
+.opt.ko b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--greenSoft)}.fb.bad{background:var(--redSoft)}
+.fb strong{display:block;margin-bottom:4px}
+.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 22px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--green)}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+.intro p{margin:0 0 12px}
+.intro h2{font-size:20px;margin:22px 0 10px}
+.themes{display:grid;gap:10px}
+.theme{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:14px;padding:12px 16px;cursor:pointer}
+.theme:hover{border-color:var(--blue)}
+.theme span{flex:1}.theme small{flex:none;color:var(--muted);white-space:nowrap}
+.result{text-align:center}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--blue);margin:10px 0}
+.result p{margin:0 0 8px}
+.bytheme{text-align:left;margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.bytheme li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.bytheme li.low{background:var(--redSoft)}
+.result h2{font-size:18px;text-align:left;margin:24px 0 8px}
+.recap{text-align:left;margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.recap li{padding:10px 14px;border-radius:12px;background:var(--redSoft);font-size:15px}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QCM Bloc 1 · L'embauche et les contrats</h1>
+    <p>Obligations de l'employeur, formalités d'embauche, période d'essai, CDD et intérim · 60 questions</p>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="meta"><span id="count"></span><span id="pts"></span></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Sources : Code du travail, <a href="https://www.service-public.gouv.fr/">Service-Public.fr</a>, <a href="https://code.travail.gouv.fr/">Code du travail numérique</a> et <a href="https://www.francetravail.fr/">France Travail</a>. Règles en vigueur en décembre 2026. Support de Sandrine Lefebvre, formatrice.</footer>
+</div>
+<script>
+{
+const T=["Obligations générales de l'employeur", "Formalités d'embauche", "Période d'essai", "Le CDD", "Le contrat de mission (intérim)"];
+const ALL=[
+{
+"t": 0,
+"k": "C",
+"q": "Quelles sont les deux obligations essentielles de l'employeur envers le salarié ?",
+"o": [
+"Le loger et prendre en charge tous ses trajets",
+"Le former chaque année et l'augmenter chaque année",
+"Lui fournir le travail convenu et lui verser la rémunération prévue",
+"Lui proposer un entretien annuel d'évaluation et une mutuelle familiale"
+],
+"a": 2,
+"e": "En contrepartie du lien de subordination, l'employeur fournit le travail convenu et paie le salaire. Le contrat s'exécute de bonne foi par les deux parties (art. L1222-1 C. trav.)."
+},
+{
+"t": 0,
+"k": "C",
+"q": "L'obligation de sécurité de l'employeur l'oblige à :",
+"o": [
+"Faire signer au salarié une décharge de responsabilité",
+"Souscrire une assurance vie pour chaque salarié",
+"Prendre les mesures nécessaires pour assurer la sécurité et protéger la santé physique et mentale des travailleurs",
+"Garantir qu'aucun accident ne se produira jamais dans l'entreprise"
+],
+"a": 2,
+"e": "L'employeur met en place des actions de prévention, d'information et de formation, et une organisation adaptée (art. L4121-1 C. trav.)."
+},
+{
+"t": 0,
+"k": "C",
+"q": "Le document unique d'évaluation des risques professionnels (DUERP) est obligatoire :",
+"o": [
+"À partir de 50 salariés",
+"À partir de 11 salariés",
+"Uniquement dans les entreprises industrielles",
+"Dès l'embauche du premier salarié"
+],
+"a": 3,
+"e": "Tout employeur, quel que soit son effectif, transcrit l'évaluation des risques dans le DUERP et le met à jour (art. R4121-1 C. trav.)."
+},
+{
+"t": 0,
+"k": "C",
+"q": "L'adaptation des salariés à leur poste de travail est :",
+"o": [
+"Une obligation légale de l'employeur",
+"Une obligation réservée aux salariés en CDI",
+"Une obligation qui ne concerne que les entreprises de plus de 50 salariés",
+"Une simple possibilité laissée à l'employeur"
+],
+"a": 0,
+"e": "L'employeur assure l'adaptation des salariés à leur poste et veille au maintien de leur capacité à occuper un emploi (art. L6321-1 C. trav.)."
+},
+{
+"t": 0,
+"k": "C",
+"q": "Depuis la loi du 24 octobre 2025, l'entretien de parcours professionnel a lieu :",
+"o": [
+"Chaque année",
+"Tous les 6 ans",
+"Tous les 2 ans dès l'embauche",
+"Au cours de la première année suivant l'embauche, puis tous les 4 ans"
+],
+"a": 3,
+"e": "L'entretien de parcours professionnel remplace l'entretien professionnel depuis le 26 octobre 2025. Un état des lieux récapitulatif a lieu tous les 8 ans (art. L6315-1 C. trav.)."
+},
+{
+"t": 0,
+"k": "P",
+"q": "Un salarié réclame son bulletin de paie. L'employeur répond qu'il ne le remet que sur demande écrite. Qu'en pensez-vous ?",
+"o": [
+"L'employeur a raison pour les cadres uniquement",
+"Un relevé annuel des salaires suffit",
+"L'employeur a tort : il doit remettre un bulletin de paie lors de chaque paiement du salaire",
+"L'employeur a raison : le bulletin est remis seulement sur demande"
+],
+"a": 2,
+"e": "La remise du bulletin de paie à chaque paie est obligatoire. Elle peut se faire sous forme électronique, sauf si le salarié s'y oppose (art. L3243-2 C. trav.)."
+},
+{
+"t": 0,
+"k": "C",
+"q": "Pour un même travail ou un travail de valeur égale, l'employeur doit :",
+"o": [
+"Aligner tous les salaires sur le SMIC",
+"Assurer l'égalité de rémunération entre les femmes et les hommes",
+"Rémunérer davantage les salariés les plus anciens",
+"Appliquer le salaire négocié individuellement, sans autre limite"
+],
+"a": 1,
+"e": "Le principe d'égalité de rémunération entre les femmes et les hommes s'impose à tout employeur (art. L3221-2 C. trav.)."
+},
+{
+"t": 0,
+"k": "P",
+"q": "Un employeur écarte un candidat uniquement en raison de son âge, sans justification objective. Que faut-il en penser ?",
+"o": [
+"Ce n'est interdit que pour un recrutement en CDI",
+"C'est une discrimination interdite, y compris au stade du recrutement",
+"Ce n'est interdit qu'une fois le contrat signé",
+"C'est sa liberté de choisir ses salariés"
+],
+"a": 1,
+"e": "Aucune personne ne peut être écartée d'une procédure de recrutement pour un motif discriminatoire, dont l'âge (art. L1132-1 C. trav.)."
+},
+{
+"t": 0,
+"k": "C",
+"q": "Le salaire versé au salarié doit être au moins égal :",
+"o": [
+"Au SMIC, ou au salaire minimum conventionnel s'il est plus élevé",
+"Au salaire moyen de l'entreprise",
+"Au montant que le salarié accepte, sans plancher",
+"Au SMIC dans tous les cas, même si la convention prévoit plus"
+],
+"a": 0,
+"e": "Le SMIC est un plancher légal. Si la convention collective prévoit un minimum plus élevé pour l'emploi occupé, c'est ce minimum qui s'applique."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Quand l'employeur doit-il adresser la déclaration préalable à l'embauche (DPAE) ?",
+"o": [
+"Avec la première paie",
+"Dans le mois qui suit l'embauche",
+"Dans les 8 jours qui suivent l'embauche",
+"Au plus tôt 8 jours avant l'embauche, et toujours avant la prise de poste"
+],
+"a": 3,
+"e": "La DPAE est faite avant la mise au travail effective, au plus tôt 8 jours avant la date d'embauche (art. R1221-4 C. trav.)."
+},
+{
+"t": 1,
+"k": "C",
+"q": "À quel organisme la DPAE est-elle adressée (hors secteur agricole) ?",
+"o": [
+"La CPAM",
+"L'inspection du travail",
+"L'Urssaf",
+"France Travail"
+],
+"a": 2,
+"e": "La DPAE est adressée à l'Urssaf dont relève l'établissement, en général sur net-entreprises.fr. Dans le secteur agricole, elle est adressée à la MSA."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Quelle formalité la DPAE permet-elle d'accomplir en même temps ?",
+"o": [
+"La vérification du titre de séjour auprès de la préfecture",
+"L'inscription du salarié au registre unique du personnel",
+"La remise du contrat de travail au salarié",
+"La demande d'immatriculation du salarié à la Sécurité sociale"
+],
+"a": 3,
+"e": "La DPAE regroupe plusieurs formalités : immatriculation à la Sécurité sociale, affiliation à l'assurance chômage, adhésion au service de santé au travail et demande de visite d'information et de prévention. Le registre du personnel reste à tenir par l'employeur."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Un salarié commence le lundi à 8 h. L'employeur envoie la DPAE le même lundi à 14 h. Est-ce régulier ?",
+"o": [
+"Oui : l'employeur dispose de 8 jours après l'embauche",
+"Non : la DPAE doit être faite avant la prise de poste",
+"Oui, s'il s'agit d'un CDD",
+"Oui : la DPAE peut être faite le jour de l'embauche, à n'importe quelle heure"
+],
+"a": 1,
+"e": "Le salarié a commencé à travailler avant la déclaration : la DPAE est tardive. Elle doit intervenir avant la mise au travail effective."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Que risque l'employeur qui ne fait pas la DPAE ?",
+"o": [
+"Un simple rappel de l'Urssaf, sans sanction",
+"Aucune sanction si le salarié est bien payé",
+"La nullité du contrat de travail",
+"Une pénalité administrative égale à 300 fois le taux horaire du minimum garanti, et des poursuites pour travail dissimulé"
+],
+"a": 3,
+"e": "L'absence de DPAE est sanctionnée par une pénalité administrative. Elle peut aussi caractériser le travail dissimulé par dissimulation d'emploi salarié."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Dans quel délai l'Urssaf adresse-t-elle à l'employeur l'accusé de réception de la DPAE ?",
+"o": [
+"1 mois",
+"48 heures",
+"15 jours",
+"5 jours ouvrables"
+],
+"a": 3,
+"e": "L'accusé de réception est adressé dans les 5 jours ouvrables. À défaut de contestation, il vaut preuve de la déclaration."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Le registre unique du personnel doit être ouvert :",
+"o": [
+"À partir de 50 salariés",
+"À partir de 11 salariés",
+"À partir de 20 salariés",
+"Dès l'embauche du premier salarié"
+],
+"a": 3,
+"e": "Tout employeur tient un registre unique du personnel dès le premier salarié. Les salariés y sont inscrits dans l'ordre des embauches (art. L1221-13 C. trav.)."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Combien de temps les mentions du registre unique du personnel sont-elles conservées ?",
+"o": [
+"1 an à compter du départ du salarié",
+"10 ans à compter de l'embauche",
+"3 ans à compter de l'embauche",
+"5 ans à compter du départ du salarié"
+],
+"a": 3,
+"e": "Les mentions sont conservées 5 ans à compter de la date à laquelle le salarié ou le stagiaire a quitté l'établissement (art. R1221-26 C. trav.). Un oubli peut coûter jusqu'à 750 € d'amende par salarié concerné."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Un stagiaire arrive dans l'entreprise. Doit-il figurer sur le registre unique du personnel ?",
+"o": [
+"Oui, seulement si sa gratification est obligatoire",
+"Oui, à la suite des salariés, comme un salarié ordinaire",
+"Non, le registre ne concerne que les salariés",
+"Oui, dans une partie spécifique du registre"
+],
+"a": 3,
+"e": "Les stagiaires, comme les volontaires en service civique, sont inscrits dans une partie spécifique du registre, dans l'ordre d'arrivée."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Dans quel délai a lieu la visite d'information et de prévention (VIP) d'un salarié qui n'occupe pas un poste à risque ?",
+"o": [
+"Dans les 8 jours suivant l'embauche",
+"Dans les 3 mois suivant la prise effective du poste",
+"Dans l'année suivant l'embauche",
+"Avant l'embauche"
+],
+"a": 1,
+"e": "La VIP est réalisée par un professionnel de santé du service de santé au travail dans un délai qui n'excède pas 3 mois (art. R4624-10 C. trav.)."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Un salarié est embauché comme travailleur de nuit. Quand doit avoir lieu sa VIP ?",
+"o": [
+"Avant son affectation sur le poste",
+"Il n'y a pas de VIP pour le travail de nuit",
+"Dans les 3 mois suivant la prise de poste",
+"Dans les 6 mois suivant la prise de poste"
+],
+"a": 0,
+"e": "Pour les travailleurs de nuit et les jeunes de moins de 18 ans, la VIP a lieu avant l'affectation sur le poste."
+},
+{
+"t": 1,
+"k": "C",
+"q": "Depuis le 1er novembre 2023, certaines informations sur la relation de travail (identité des parties, intitulé du poste, date d'embauche…) doivent être remises au salarié au plus tard :",
+"o": [
+"Dans les 2 jours ouvrables suivant l'embauche",
+"Dans les 3 mois suivant l'embauche",
+"Le 7e jour calendaire à compter de l'embauche",
+"À la fin de la période d'essai"
+],
+"a": 2,
+"e": "Le décret du 30 octobre 2023 fixe deux délais : 7 jours calendaires pour les informations principales, 1 mois pour les autres, comme le droit à la formation (art. R1221-34 et suivants C. trav.)."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Six semaines après son embauche, un salarié n'a toujours pas reçu l'information sur son droit à la formation. Que doit-il faire avant de saisir le conseil de prud'hommes ?",
+"o": [
+"Démissionner",
+"Prévenir l'Urssaf",
+"Mettre en demeure son employeur, qui a 7 jours pour lui répondre",
+"Saisir directement le conseil de prud'hommes"
+],
+"a": 2,
+"e": "Cette information devait lui être remise dans le mois suivant l'embauche. Le salarié met d'abord l'employeur en demeure ; celui-ci dispose de 7 jours calendaires pour répondre (art. R1221-41 C. trav.)."
+},
+{
+"t": 1,
+"k": "P",
+"q": "Une entreprise veut embaucher un ressortissant non européen qui présente un titre de séjour l'autorisant à travailler. Quand doit-elle en faire vérifier l'authenticité par la préfecture ?",
+"o": [
+"Jamais : il suffit de garder une copie du titre",
+"Au moins 2 jours ouvrables avant la date d'embauche",
+"Dans le mois qui suit l'embauche",
+"Le jour même de l'embauche"
+],
+"a": 1,
+"e": "La demande est adressée à la préfecture du lieu d'embauche. Sans réponse dans les 2 jours ouvrables, la vérification est réputée faite. Elle n'est pas exigée si l'étranger est inscrit à France Travail."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Pour s'appliquer, la période d'essai :",
+"o": [
+"Doit figurer dans le règlement intérieur",
+"Doit être validée par l'inspection du travail",
+"Doit être prévue dans le contrat de travail ou la lettre d'engagement",
+"S'applique automatiquement à toute embauche"
+],
+"a": 2,
+"e": "La période d'essai n'est pas obligatoire. Elle ne se présume pas : elle doit être expressément prévue dans le contrat ou la lettre d'engagement (art. L1221-23 C. trav.)."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Quelle est la durée maximale initiale de la période d'essai d'un employé ou d'un ouvrier en CDI ?",
+"o": [
+"2 mois",
+"4 mois",
+"3 mois",
+"1 mois"
+],
+"a": 0,
+"e": "Durées maximales initiales : 2 mois pour les ouvriers et employés, 3 mois pour les agents de maîtrise et techniciens, 4 mois pour les cadres (art. L1221-19 C. trav.)."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Quelle est la durée maximale initiale de la période d'essai d'un cadre en CDI ?",
+"o": [
+"2 mois",
+"4 mois",
+"6 mois",
+"3 mois"
+],
+"a": 1,
+"e": "Pour un cadre, la durée initiale est de 4 mois au plus, soit 8 mois au maximum renouvellement compris."
+},
+{
+"t": 2,
+"k": "C",
+"q": "À quelles conditions la période d'essai d'un CDI peut-elle être renouvelée ?",
+"o": [
+"Le salarié est cadre",
+"L'employeur le décide seul avant la fin de la période initiale",
+"Un accord de branche étendu le prévoit, le contrat le mentionne et le salarié l'accepte par écrit pendant la période initiale",
+"Le CSE a donné un avis favorable"
+],
+"a": 2,
+"e": "Le renouvellement n'est possible qu'une fois, si ces trois conditions sont réunies (art. L1221-21 C. trav.)."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Le contrat d'un employé prévoit d'emblée une période d'essai de 4 mois, « durée maximale renouvellement compris ». Est-ce possible ?",
+"o": [
+"Oui, puisque 4 mois est la durée maximale",
+"Non : la période initiale est de 2 mois au plus, et seul un renouvellement peut porter l'essai à 4 mois",
+"Oui, si un accord de branche le prévoit",
+"Oui, si le salarié signe le contrat"
+],
+"a": 1,
+"e": "L'employeur ne peut pas imposer la durée maximale dès le départ. La période initiale est d'abord de 2 mois, puis elle peut être renouvelée."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Comment l'employeur peut-il rompre la période d'essai ?",
+"o": [
+"Uniquement avec l'accord du salarié",
+"En versant une indemnité de licenciement",
+"En suivant la procédure de licenciement",
+"Librement, sans motif, en respectant le délai de prévenance et sans abus"
+],
+"a": 3,
+"e": "Chaque partie peut rompre l'essai sans motif. La rupture est abusive si elle n'a pas de lien avec les compétences du salarié (par exemple un motif discriminatoire)."
+},
+{
+"t": 2,
+"k": "C",
+"q": "Quelle est la durée maximale de la période d'essai d'un CDD de 6 mois ou moins ?",
+"o": [
+"1 jour par semaine, dans la limite de 2 semaines",
+"1 semaine, quelle que soit la durée du CDD",
+"2 jours",
+"1 mois"
+],
+"a": 0,
+"e": "Pour un CDD, l'essai est calculé à raison d'un jour par semaine, dans la limite de 2 semaines (CDD de 6 mois au plus) ou d'1 mois (CDD de plus de 6 mois) (art. L1242-10 C. trav.)."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Un CDD est conclu pour 10 semaines. Quelle est la durée maximale de la période d'essai ?",
+"o": [
+"10 jours",
+"2 semaines",
+"1 mois",
+"5 jours"
+],
+"a": 0,
+"e": "1 jour par semaine × 10 semaines = 10 jours, en dessous du plafond de 2 semaines."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Un CDD est conclu pour 9 mois. Quelle est la durée maximale de la période d'essai ?",
+"o": [
+"9 jours",
+"39 jours",
+"2 semaines",
+"1 mois"
+],
+"a": 3,
+"e": "Le CDD dépasse 6 mois : le calcul d'un jour par semaine (environ 39 jours) est plafonné à 1 mois."
+},
+{
+"t": 2,
+"k": "P",
+"q": "L'employeur met fin à la période d'essai d'un salarié présent depuis 5 semaines. Quel délai de prévenance doit-il respecter ?",
+"o": [
+"24 heures",
+"1 mois",
+"48 heures",
+"2 semaines"
+],
+"a": 3,
+"e": "Délai de l'employeur : 24 h avant 8 jours de présence, 48 h de 8 jours à 1 mois, 2 semaines de 1 à 3 mois, 1 mois après 3 mois (art. L1221-25 C. trav.)."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Un salarié présent depuis 10 jours veut quitter l'entreprise pendant sa période d'essai. Quel délai de prévenance doit-il respecter ?",
+"o": [
+"Aucun",
+"48 heures",
+"2 semaines",
+"24 heures"
+],
+"a": 1,
+"e": "Le salarié respecte 24 h s'il est présent depuis moins de 8 jours, 48 h au-delà (art. L1221-26 C. trav.)."
+},
+{
+"t": 2,
+"k": "P",
+"q": "Après un CDD de 4 mois, un salarié est embauché en CDI sur le même poste. Le CDI prévoit 2 mois d'essai. Que se passe-t-il ?",
+"o": [
+"Le salarié effectue les 2 mois d'essai prévus",
+"L'essai est réduit de moitié, à 1 mois",
+"L'essai est doublé, à 4 mois",
+"La durée du CDD est déduite de l'essai : il ne reste plus de période d'essai"
+],
+"a": 3,
+"e": "Lorsque le CDD se poursuit par un CDI dans la même entreprise, la durée du CDD est déduite de la période d'essai du CDI (art. L1243-11 C. trav.). Ici, 4 mois de CDD couvrent les 2 mois d'essai."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Dans quel cadre un CDD peut-il être conclu ?",
+"o": [
+"Librement, pour tout emploi",
+"Pour une tâche précise et temporaire, uniquement dans les cas prévus par la loi",
+"Pour tester un salarié avant de l'embaucher en CDI",
+"Pour pourvoir durablement un emploi permanent de l'entreprise"
+],
+"a": 1,
+"e": "Le CDD ne peut avoir ni pour objet ni pour effet de pourvoir durablement un emploi lié à l'activité normale et permanente de l'entreprise (art. L1242-1 et L1242-2 C. trav.)."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Lequel de ces cas N'autorise PAS le recours à un CDD ?",
+"o": [
+"Remplacer un salarié en grève",
+"Faire face à un accroissement temporaire d'activité",
+"Remplacer un salarié absent",
+"Pourvoir un emploi saisonnier"
+],
+"a": 0,
+"e": "Il est interdit de conclure un CDD pour remplacer un salarié gréviste ou pour effectuer certains travaux particulièrement dangereux (art. L1242-6 C. trav.)."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Un CDD n'indique pas la définition précise de son motif. Quelle est la conséquence ?",
+"o": [
+"L'employeur paie seulement une amende",
+"Il est nul et le salarié n'a droit à rien",
+"Il est réputé conclu pour une durée indéterminée",
+"Aucune, si le salarié a signé"
+],
+"a": 2,
+"e": "Le CDD est établi par écrit et comporte la définition précise de son motif. À défaut, il est réputé conclu pour une durée indéterminée (art. L1242-12 C. trav.)."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Dans quel délai le CDD doit-il être transmis au salarié ?",
+"o": [
+"Le jour même de l'embauche",
+"Au plus tard dans les 2 jours ouvrables suivant l'embauche",
+"Dans les 8 jours suivant l'embauche",
+"Dans le mois suivant l'embauche"
+],
+"a": 1,
+"e": "Le jour de l'embauche ne compte pas dans ce délai de 2 jours ouvrables (art. L1242-13 C. trav.)."
+},
+{
+"t": 3,
+"k": "P",
+"q": "Un CDD signé est remis au salarié 4 jours ouvrables après son embauche. Quelle est la conséquence ?",
+"o": [
+"Le CDD est nul",
+"Il n'y a aucune conséquence",
+"Le CDD est automatiquement requalifié en CDI",
+"Le salarié peut obtenir une indemnité d'au plus 1 mois de salaire"
+],
+"a": 3,
+"e": "Depuis 2017, la transmission tardive n'entraîne pas à elle seule la requalification : elle ouvre droit à une indemnité d'au plus 1 mois de salaire (art. L1245-1 C. trav.)."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Quelle est la durée maximale d'un CDD pour accroissement temporaire d'activité, renouvellement compris (cas général) ?",
+"o": [
+"12 mois",
+"9 mois",
+"18 mois",
+"24 mois"
+],
+"a": 2,
+"e": "Le cas général est de 18 mois renouvellement compris. Il existe des exceptions : 9 mois pour des travaux urgents de sécurité, 24 mois pour une commande exceptionnelle à l'exportation."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Combien de fois un CDD à terme précis peut-il être renouvelé, à défaut de règle dans la convention ou l'accord de branche ?",
+"o": [
+"Sans limite, tant que la durée maximale est respectée",
+"2 fois",
+"3 fois",
+"1 fois"
+],
+"a": 1,
+"e": "Le renouvellement est possible 2 fois, dans la limite de la durée maximale, si le contrat le prévoit ou si un avenant est proposé avant le terme."
+},
+{
+"t": 3,
+"k": "P",
+"q": "Un CDD pour accroissement d'activité a duré 3 mois, renouvellement compris. L'employeur veut un nouveau CDD sur le même poste. Quel délai de carence doit-il respecter ?",
+"o": [
+"Le tiers de la durée du contrat, soit environ 1 mois",
+"La moitié de la durée du contrat, soit 1 mois et demi",
+"Aucun délai",
+"3 mois"
+],
+"a": 0,
+"e": "Le délai de carence est égal au tiers de la durée du contrat, renouvellement inclus, si celui-ci dure 14 jours ou plus, et à la moitié s'il dure moins de 14 jours (art. L1244-3 C. trav.)."
+},
+{
+"t": 3,
+"k": "P",
+"q": "Un CDD a duré 10 jours. Quel délai de carence s'applique avant un nouveau CDD sur le même poste ?",
+"o": [
+"La moitié de la durée du contrat, soit 5 jours",
+"10 jours",
+"Aucun délai",
+"Le tiers de la durée du contrat, soit environ 3 jours"
+],
+"a": 0,
+"e": "Le contrat dure moins de 14 jours : la carence est égale à la moitié de sa durée."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Dans lequel de ces cas le délai de carence ne s'applique PAS ?",
+"o": [
+"Un nouveau CDD avec un autre salarié pour le même surcroît d'activité",
+"Un nouveau CDD sur le même poste après un CDD de 2 mois pour surcroît d'activité",
+"Un nouveau CDD conclu pour un emploi saisonnier",
+"Un nouveau CDD pour accroissement d'activité sur le même poste"
+],
+"a": 2,
+"e": "La loi écarte la carence dans plusieurs cas, dont les emplois saisonniers et le remplacement d'un salarié absent en cas de nouvelle absence (art. L1244-4-1 C. trav.)."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Quel est en principe le montant minimal de l'indemnité de fin de contrat (prime de précarité) ?",
+"o": [
+"10 % de la rémunération brute totale versée",
+"12 % du dernier salaire",
+"6 % de la rémunération brute totale versée",
+"1 mois de salaire"
+],
+"a": 0,
+"e": "L'indemnité est au moins égale à 10 % de la rémunération brute totale. Une convention collective peut la limiter à 6 % en échange d'un accès à la formation."
+},
+{
+"t": 3,
+"k": "P",
+"q": "À la fin de son CDD, le salarié est immédiatement embauché en CDI dans la même entreprise. Doit-on lui verser l'indemnité de fin de contrat ?",
+"o": [
+"Oui, pour moitié",
+"Oui, à 6 %",
+"Non, elle n'est pas due",
+"Oui, à 10 %"
+],
+"a": 2,
+"e": "L'indemnité compense la précarité : elle n'est pas due lorsque la relation se poursuit en CDI (art. L1243-10 C. trav.)."
+},
+{
+"t": 3,
+"k": "P",
+"q": "Un salarié en CDD trouve un CDI dans une autre entreprise. Peut-il rompre son CDD avant le terme ?",
+"o": [
+"Oui, en justifiant de son embauche en CDI et en respectant un préavis d'1 jour par semaine, dans la limite de 2 semaines",
+"Non, jamais",
+"Oui, sans préavis",
+"Oui, mais seulement avec l'accord de l'employeur"
+],
+"a": 0,
+"e": "C'est un cas légal de rupture anticipée à l'initiative du salarié. Le préavis est calculé sur la durée du contrat, ou sur la durée effectuée si le terme est imprécis (art. L1243-2 C. trav.)."
+},
+{
+"t": 3,
+"k": "C",
+"q": "Sauf accord des parties, pour quels motifs l'employeur peut-il rompre un CDD avant son terme ?",
+"o": [
+"Faute grave, force majeure ou inaptitude constatée par le médecin du travail",
+"Baisse d'activité",
+"Insuffisance professionnelle",
+"Difficultés économiques"
+],
+"a": 0,
+"e": "En dehors de ces cas, la rupture anticipée ouvre droit pour le salarié à des dommages et intérêts au moins égaux aux salaires qu'il aurait perçus jusqu'au terme (art. L1243-1 et L1243-4 C. trav.)."
+},
+{
+"t": 3,
+"k": "P",
+"q": "À la fin d'un CDD, l'employeur propose par écrit un CDI pour un emploi similaire, en laissant un délai de réflexion. Le salarié refuse. Que doit faire l'employeur ?",
+"o": [
+"Prévenir l'inspection du travail sous 8 jours",
+"En informer France Travail dans un délai d'1 mois",
+"Saisir le conseil de prud'hommes",
+"Renouveler automatiquement le CDD"
+],
+"a": 1,
+"e": "Cette obligation existe depuis le 1er janvier 2024. Si le salarié refuse 2 propositions de CDI en 12 mois, il peut perdre ses droits à l'allocation chômage (art. L1243-11-1 C. trav.)."
+},
+{
+"t": 4,
+"k": "C",
+"q": "Sur quels contrats repose le travail temporaire ?",
+"o": [
+"Un contrat de prestation de services et une convention de stage",
+"Un contrat de mise à disposition (ETT et entreprise utilisatrice) et un contrat de mission (ETT et intérimaire)",
+"Un CDD entre l'entreprise utilisatrice et l'intérimaire",
+"Un contrat unique signé par les trois parties"
+],
+"a": 1,
+"e": "L'entreprise de travail temporaire (ETT) signe un contrat de mise à disposition avec l'entreprise utilisatrice, et un contrat de mission avec l'intérimaire."
+},
+{
+"t": 4,
+"k": "C",
+"q": "Qui est l'employeur de l'intérimaire ?",
+"o": [
+"L'entreprise utilisatrice",
+"L'entreprise de travail temporaire",
+"France Travail",
+"Les deux, chacune à son tour"
+],
+"a": 1,
+"e": "L'ETT embauche et paie l'intérimaire. L'entreprise utilisatrice est responsable des conditions d'exécution du travail : durée du travail, santé et sécurité (art. L1251-21 C. trav.)."
+},
+{
+"t": 4,
+"k": "C",
+"q": "Dans quel délai le contrat de mission doit-il être transmis à l'intérimaire ?",
+"o": [
+"À la fin de la mission",
+"Dans les 8 jours suivant le début de la mission",
+"Dans le mois suivant le début de la mission",
+"Au plus tard dans les 2 jours ouvrables suivant sa mise à disposition"
+],
+"a": 3,
+"e": "Le contrat de mission est écrit et signé. Sans écrit, il peut être requalifié en CDI (art. L1251-17 C. trav.)."
+},
+{
+"t": 4,
+"k": "P",
+"q": "Une mission dure 3 semaines et aucun accord ne fixe la durée de l'essai. Quelle est la durée maximale de la période d'essai ?",
+"o": [
+"2 jours",
+"3 jours",
+"5 jours",
+"3 semaines"
+],
+"a": 0,
+"e": "À défaut d'accord : 2 jours pour une mission de moins d'1 mois, 3 jours de 1 à 2 mois, 5 jours au-delà de 2 mois (art. L1251-14 C. trav.)."
+},
+{
+"t": 4,
+"k": "P",
+"q": "Une mission dure 4 mois et aucun accord ne fixe la durée de l'essai. Quelle est la durée maximale de la période d'essai ?",
+"o": [
+"5 jours",
+"2 jours",
+"3 jours",
+"1 mois"
+],
+"a": 0,
+"e": "La mission dure plus de 2 mois : la période d'essai est de 5 jours au plus."
+},
+{
+"t": 4,
+"k": "C",
+"q": "À la fin de sa mission, quel est le montant minimal de l'indemnité de fin de mission de l'intérimaire ?",
+"o": [
+"5 % de la rémunération totale brute",
+"6 % de la rémunération totale brute",
+"10 % de la rémunération totale brute de la mission",
+"1 mois de salaire"
+],
+"a": 2,
+"e": "L'indemnité de fin de mission compense la précarité. Elle n'est pas due si l'intérimaire est embauché aussitôt en CDI par l'entreprise utilisatrice (art. L1251-32 C. trav.)."
+},
+{
+"t": 4,
+"k": "C",
+"q": "L'intérimaire a-t-il droit à une indemnité compensatrice de congés payés ?",
+"o": [
+"Oui, et c'est l'entreprise utilisatrice qui la verse",
+"Oui, seulement si la mission dure plus d'1 mois",
+"Oui, pour chaque mission, quelle que soit sa durée, au moins égale à 10 % de la rémunération totale brute, indemnité de fin de mission comprise",
+"Non, l'intérimaire n'a pas droit aux congés payés"
+],
+"a": 2,
+"e": "L'ETT verse l'indemnité compensatrice de congés payés à la fin de chaque mission (art. L1251-19 C. trav.)."
+},
+{
+"t": 4,
+"k": "P",
+"q": "Une entreprise demande à une agence d'intérim de lui envoyer des intérimaires pour remplacer des salariés en grève. Est-ce possible ?",
+"o": [
+"Oui, avec l'accord du CSE",
+"Oui, si la grève dure moins de 5 jours",
+"Non : l'intérim est interdit pour remplacer des grévistes",
+"Oui, au titre de l'accroissement temporaire d'activité"
+],
+"a": 2,
+"e": "Comme pour le CDD, il est interdit de recourir au travail temporaire pour remplacer un salarié dont le contrat est suspendu par une grève (art. L1251-10 C. trav.)."
+},
+{
+"t": 4,
+"k": "P",
+"q": "La période d'essai est terminée et l'entreprise utilisatrice ne veut plus de l'intérimaire. Qui peut rompre le contrat de mission avant son terme ?",
+"o": [
+"L'entreprise utilisatrice",
+"L'entreprise de travail temporaire, qui est l'employeur",
+"Le CSE de l'entreprise utilisatrice",
+"Le responsable hiérarchique de l'intérimaire"
+],
+"a": 1,
+"e": "Après l'essai, seule l'ETT peut mettre fin au contrat de mission avant son terme. Elle doit alors, en principe, proposer une nouvelle mission à l'intérimaire, sauf faute grave ou force majeure (art. L1251-26 C. trav.)."
+},
+{
+"t": 4,
+"k": "P",
+"q": "Une mission de 20 jours de travail prévoit une clause d'aménagement du terme. De combien de jours, au plus, sa fin peut-elle être avancée ?",
+"o": [
+"4 jours",
+"20 jours",
+"2 jours",
+"10 jours"
+],
+"a": 0,
+"e": "Le terme peut être avancé ou reporté à raison d'1 jour pour 5 jours de travail : 20 ÷ 5 = 4 jours. L'avancement ne peut jamais réduire la mission de plus de 10 jours de travail ; pour une mission de moins de 10 jours, la limite est de 2 jours (art. L1251-30 C. trav.)."
+}
+];
+const L=["A","B","C","D"],KIND={C:"Connaissance",P:"Cas pratique"},KEY="gp-bloc1-embauche-v1";
+const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
+let set=[],label="",i=0,score=0,answers=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ids:set.map(q=>ALL.indexOf(q)),label,i,score,answers}))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function clear(){try{localStorage.removeItem(KEY)}catch(e){}}
+function home(){
+  prog.style.width='0';count.textContent='';pts.textContent='';
+  const s=load(),resume=s&&s.i>0&&s.i<s.ids.length;
+  const n=t=>ALL.filter(q=>q.t===t).length;
+  stage.innerHTML='<div class="intro"><p>Une seule bonne réponse par question. La correction, avec sa référence, s\'affiche après chaque réponse. Les questions mêlent <strong>connaissances</strong> et <strong>cas pratiques</strong>.</p>'+
+  '<div class="actions" style="justify-content:flex-start">'+(resume?'<button class="btn alt" id="resume">Reprendre ('+esc(s.label)+', question '+(s.i+1)+')</button>':'')+'<button class="btn" id="all">Commencer les 60 questions</button></div>'+
+  '<h2>Ou réviser un seul thème</h2><div class="themes">'+T.map((t,k)=>'<button class="theme" data-t="'+k+'"><span>'+esc(t)+'</span><small>'+n(k)+' questions</small></button>').join('')+'</div></div>';
+  document.getElementById('all').onclick=()=>start(ALL.slice(),"Questionnaire complet");
+  if(resume)document.getElementById('resume').onclick=()=>{set=s.ids.map(x=>ALL[x]);label=s.label;i=s.i;score=s.score;answers=s.answers;show()};
+  stage.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;start(ALL.filter(q=>q.t===t),T[t])});
+}
+function start(list,lab){set=list;label=lab;i=0;score=0;answers=[];save();show()}
+function show(){
+  const it=set[i];
+  prog.style.width=(i/set.length*100)+'%';
+  count.textContent='Question '+(i+1)+' sur '+set.length;
+  pts.textContent=score+' point'+(score>1?'s':'');
+  stage.innerHTML='<div class="tags"><span class="tag">'+esc(T[it.t])+'</span><span class="tag '+it.k+'">'+KIND[it.k]+'</span></div><p class="q">'+esc(it.q)+'</p><div class="opts">'+it.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>').join('')+'</div><div class="fb" id="fb"></div><div class="actions" id="act"><button class="btn ghost" id="quit">Accueil</button></div>';
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+  document.getElementById('quit').onclick=home;
+  stage.querySelector('.opt').focus({preventScroll:true});
+}
+function pick(k){
+  const it=set[i],good=k===it.a;
+  if(good)score++;
+  answers.push(good);
+  stage.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(n===it.a)b.classList.add('ok');else if(n===k)b.classList.add('ko')});
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML='<strong>'+(good?'Bonne réponse !':'Pas tout à fait. La bonne réponse est '+L[it.a]+'.')+'</strong>'+esc(it.e);
+  pts.textContent=score+' point'+(score>1?'s':'');
+  const last=i===set.length-1;
+  i++;save();
+  const act=document.getElementById('act');
+  act.insertAdjacentHTML('beforeend','<button class="btn" id="next">'+(last?'Voir mon résultat':'Question suivante')+'</button>');
+  const n=document.getElementById('next');
+  n.addEventListener('click',()=>{i<set.length?show():end()});
+  n.focus({preventScroll:true});
+}
+function end(){
+  clear();
+  prog.style.width='100%';
+  count.textContent='Terminé · '+label;
+  const n=set.length,r=score/n;
+  const msg=r===1?'Parfait : le bloc 1 est maîtrisé.':r>=0.75?'Très bien : relisez les points manqués ci-dessous.':r>=0.5?'C\'est un bon début : revoyez les thèmes en rouge.':'Reprenez les supports des thèmes en rouge, puis refaites le QCM.';
+  const by=T.map((t,k)=>{const idx=set.map((q,j)=>q.t===k?j:-1).filter(j=>j>=0);return{t,tot:idx.length,ok:idx.filter(j=>answers[j]).length}}).filter(x=>x.tot);
+  const miss=set.map((q,j)=>answers[j]?'':'<li>'+esc(q.q)+'<br><strong>Réponse : '+esc(q.o[q.a])+'</strong></li>').join('');
+  stage.innerHTML='<div class="result"><p>Votre score</p><div class="score">'+score+' / '+n+'</div><p>'+msg+'</p>'+
+  (by.length>1?'<ul class="bytheme">'+by.map(x=>'<li class="'+(x.ok/x.tot<0.5?'low':'')+'"><span>'+esc(x.t)+'</span><strong>'+x.ok+' / '+x.tot+'</strong></li>').join('')+'</ul>':'')+
+  (miss?'<h2>Questions à revoir</h2><ul class="recap">'+miss+'</ul>':'')+
+  '<div class="actions" style="justify-content:center"><button class="btn alt" id="again">Recommencer</button><button class="btn ghost" id="back">Accueil</button></div></div>';
+  document.getElementById('again').onclick=()=>start(set,label);
+  document.getElementById('back').onclick=home;
+}
+home();
+}
+</script>
+</body>
+</html>
