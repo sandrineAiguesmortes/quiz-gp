@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM · Focus : mutuelle et prévoyance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bienveillant, clair, pour apprenants en formation paie
+   IDEA: une fiche-question de révision qu'on retourne pour lire la réponse
+   PICTURE: la carte-question elle-même, grande, avec ses trois choix
+   COLOUR and TYPE: bleu doux et vert du logo, fond très clair ; Nunito Sans
+   LAYOUT: une colonne, une question à la fois, barre de progression en haut */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#121a24);--card:light-dark(#ffffff,#1b2633);--ink:light-dark(#1b2b4b,#e8eef6);
+--muted:light-dark(#5a6275,#a9b4c4);--blue:light-dark(#3e6a99,#8fb3dc);--blueSoft:light-dark(#e7f0f9,#22344a);
+--green:light-dark(#4e8a3e,#9fd08b);--greenSoft:light-dark(#eef7e7,#1f3324);--red:light-dark(#a3413a,#f0a39c);--redSoft:light-dark(#fbeceb,#3a2221);--line:light-dark(#d5e1ee,#2c3c50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--blue)}
+header p{margin:0 0 20px;color:var(--muted);font-size:16px}
+.bar{height:10px;border-radius:5px;background:var(--blueSoft);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px -18px rgba(30,60,100,.45);border:1px solid var(--line)}
+.q{font-size:clamp(20px,3.6vw,25px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--blueSoft);border:2px solid transparent;border-radius:16px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-weight:800}
+.opt.ok{background:var(--greenSoft);border-color:var(--green)}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.ko{background:var(--redSoft);border-color:var(--red)}
+.opt.ko b{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-radius:16px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--greenSoft)}.fb.bad{background:var(--redSoft)}
+.fb strong{display:block;margin-bottom:4px}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 22px;min-height:48px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:var(--green)}
+.result{text-align:center}
+.score{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--blue);margin:10px 0}
+.result p{margin:0 0 8px}
+.recap{text-align:left;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.recap li{padding:10px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.recap li.k{background:var(--redSoft)}
+footer{margin-top:22px;font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QCM · Focus : mutuelle et prévoyance</h1>
+    <p>Gestionnaire de paie · Contrat de travail · 20 questions, une seule bonne réponse par question.</p>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="meta"><span id="count"></span><span id="pts"></span></div>
+  <main class="card" id="stage" aria-live="polite"></main>
+  <footer>Sources : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F33754">Service Public, complémentaire santé</a>, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F20744">Service Public, fin de contrat</a>, <a href="https://www.urssaf.fr/accueil/employeur/embaucher-gerer-salaries/embaucher/prevoyance-complementaire.html">Urssaf, prévoyance</a>, <a href="https://www.legifrance.gouv.fr">Légifrance</a>. CSS : Code de la sécurité sociale. Support de Sandrine Lefebvre, à jour au 15 décembre 2026.</footer>
+</div>
+<script>
+{
+const Q=[
+ {"q": "La mutuelle d’entreprise sert à :", "o": ["compenser une perte de salaire", "rembourser des frais de santé", "verser un capital en cas de décès"], "a": 1, "e": "La mutuelle complète le remboursement des soins par la Sécurité sociale. La perte de revenu et le décès relèvent de la prévoyance."},
+ {"q": "Une boulangerie emploie deux salariés. Doit-elle proposer une mutuelle collective ?", "o": ["Oui, dès le premier salarié", "Non, l’obligation commence à 11 salariés", "Non, sauf si les salariés la demandent"], "a": 0, "e": "Tous les employeurs du secteur privé sont concernés, quelle que soit la taille de l’entreprise (art. L. 911-7 CSS)."},
+ {"q": "L’employeur finance la cotisation de mutuelle à hauteur de :", "o": ["30 % au minimum", "100 %", "50 % au minimum"], "a": 2, "e": "Art. L. 911-7 CSS : au moins la moitié. La convention collective peut prévoir davantage."},
+ {"q": "Pour une prothèse dentaire, le panier minimal prévoit une prise en charge d’au moins :", "o": ["100 % du tarif de base", "125 % du tarif de base", "200 % du tarif de base"], "a": 1, "e": "Art. D. 911-1 CSS : 125 % du tarif de base de l’Assurance maladie pour les prothèses dentaires et l’orthodontie."},
+ {"q": "Qui est à l’origine d’une demande de dispense d’adhésion ?", "o": ["L’employeur", "L’organisme assureur", "Le salarié"], "a": 2, "e": "La dispense vient toujours du salarié. L’employeur doit pouvoir produire sa demande (art. D. 911-2 CSS)."},
+ {"q": "Karim, en CDI à temps plein, refuse la mutuelle car il n’est « jamais malade ». Ce motif est :", "o": ["non recevable : il doit adhérer", "recevable s’il le confirme par écrit", "recevable pendant un an"], "a": 0, "e": "Les cas de dispense sont limités par les textes. Ne pas consulter de médecin n’en fait pas partie."},
+ {"q": "Léa est embauchée le 1er mars. Son contrat santé individuel se termine le 30 juin. Elle peut être dispensée :", "o": ["sans limite de durée", "jusqu’au 30 juin", "pendant 12 mois"], "a": 1, "e": "Art. D. 911-2 CSS : la dispense court jusqu’à l’échéance du contrat individuel. Léa adhère ensuite."},
+ {"q": "Le versement santé peut concerner un salarié :", "o": ["cadre à temps plein en CDI", "parti à la retraite", "en CDD de 3 mois au plus, déjà couvert par un contrat responsable"], "a": 2, "e": "Art. L. 911-7-1 et D. 911-7 CSS : contrats de 3 mois au plus ou 15 heures par semaine au plus, si le dispositif est prévu dans l’entreprise ou la branche."},
+ {"q": "La prévoyance couvre principalement :", "o": ["l’incapacité, l’invalidité et le décès", "les lunettes, les soins dentaires et l’hôpital", "le chômage et la retraite"], "a": 0, "e": "Elle compense une perte de revenu par une indemnité journalière, une rente ou un capital."},
+ {"q": "Inès est arrêtée cinq mois et son revenu baisse. Quelle garantie peut le compléter ?", "o": ["La mutuelle", "La portabilité", "La prévoyance"], "a": 2, "e": "L’incapacité de travail relève de la prévoyance, après la franchise prévue par le contrat."},
+ {"q": "Pour un cadre, l’employeur verse une cotisation de prévoyance d’au moins :", "o": ["0,50 % de la tranche 1", "1,50 % de la tranche 1", "5 % du salaire total"], "a": 1, "e": "Art. 1er de l’ANI du 17 novembre 2017. La tranche 1 est la part du salaire limitée au plafond de la Sécurité sociale."},
+ {"q": "Qui paie cette cotisation minimale ?", "o": ["L’employeur seul", "Le salarié seul", "Les deux, à parts égales"], "a": 0, "e": "Elle est à la charge exclusive de l’employeur (ANI du 17 novembre 2017, art. 1er)."},
+ {"q": "Elle doit financer en priorité :", "o": ["l’optique", "le décès", "les congés maladie"], "a": 1, "e": "L’ANI prévoit une affectation prioritaire à la couverture du risque décès."},
+ {"q": "Un cadre décède sans couverture conforme. L’employeur peut devoir aux ayants droit :", "o": ["un mois de salaire", "un plafond annuel de la Sécurité sociale", "trois plafonds annuels de la Sécurité sociale"], "a": 2, "e": "Soit 144 180 € en 2026 et 146 700 € en 2027."},
+ {"q": "Pour savoir si un employé non cadre a droit à une prévoyance, on consulte d’abord :", "o": ["la convention collective", "le contrat de location", "le règlement de la CPAM"], "a": 0, "e": "Aucune obligation générale pour les non-cadres : la branche peut en revanche l’imposer, avec ses garanties et ses taux."},
+ {"q": "Une DUE crée une prévoyance en partie payée par les salariés. Nadia, déjà présente dans l’entreprise :", "o": ["doit cotiser immédiatement", "peut refuser de cotiser", "doit démissionner pour refuser"], "a": 1, "e": "Art. 11 de la loi Évin : un salarié présent avant la décision unilatérale ne peut pas être contraint de cotiser."},
+ {"q": "Qui remet la notice d’information détaillée au salarié ?", "o": ["L’Urssaf", "La CPAM", "L’employeur"], "a": 2, "e": "Art. 12 de la loi Évin. En pratique, gardez une preuve datée de la remise."},
+ {"q": "Quel motif de rupture exclut la portabilité ?", "o": ["La faute lourde", "La faute grave", "La fin de CDD"], "a": 0, "e": "Art. L. 911-8 CSS : seule la faute lourde est exclue, à condition que la rupture ouvre droit au chômage."},
+ {"q": "Sofia termine un CDD de 8 mois et 10 jours et perçoit le chômage. Sa portabilité dure au maximum :", "o": ["8 mois", "9 mois", "12 mois"], "a": 1, "e": "La durée du dernier contrat se compte en mois, arrondie au nombre supérieur, dans la limite de 12 mois."},
+ {"q": "Marc part à la retraite et veut garder la mutuelle de l’entreprise. Il peut :", "o": ["bénéficier de la portabilité gratuite", "rester couvert aux frais de l’employeur", "demander le maintien « loi Évin » et payer toute la cotisation"], "a": 2, "e": "Art. 4 de la loi Évin : demande dans les 6 mois. Tarif égal à celui des actifs la 1re année, puis + 25 % et + 50 % au plus."}
+];
+const L=["A","B","C"];
+const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
+let i=0,score=0,answers=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(){
+  const it=Q[i];
+  prog.style.width=(i/Q.length*100)+'%';
+  count.textContent='Question '+(i+1)+' sur '+Q.length;
+  pts.textContent=score+' point'+(score>1?'s':'');
+  stage.innerHTML='<p class="q">'+esc(it.q)+'</p><div class="opts">'+it.o.map((t,k)=>'<button class="opt" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(t)+'</span></button>').join('')+'</div><div class="fb" id="fb"></div><div class="actions" id="act"></div>';
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+  stage.querySelector('.opt').focus({preventScroll:true});
+}
+function pick(k){
+  const it=Q[i],good=k===it.a;
+  if(good)score++;
+  answers.push(good);
+  stage.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;if(n===it.a)b.classList.add('ok');else if(n===k)b.classList.add('ko')});
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(good?'good':'bad');
+  fb.innerHTML='<strong>'+(good?'Bonne réponse !':'Pas tout à fait. La bonne réponse est '+L[it.a]+'.')+'</strong>'+esc(it.e);
+  pts.textContent=score+' point'+(score>1?'s':'');
+  const last=i===Q.length-1;
+  document.getElementById('act').innerHTML='<button class="btn" id="next">'+(last?'Voir mon résultat':'Question suivante')+'</button>';
+  const n=document.getElementById('next');
+  n.addEventListener('click',()=>{i++;i<Q.length?show():end()});
+  n.focus({preventScroll:true});
+}
+function end(){
+  prog.style.width='100%';
+  count.textContent='Terminé';
+  const n=Q.length,msg=score===n?'Parfait, la mutuelle et la prévoyance sont maîtrisées.':score>=n*0.75?'Très bien : relisez les points manqués ci-dessous.':score>=n*0.5?'C\'est un bon début : revoyez les deux cartes mentales du support.':'Reprenez le support diapositive par diapositive, puis refaites le QCM.';
+  stage.innerHTML='<div class="result"><p>Votre score</p><div class="score">'+score+' / '+Q.length+'</div><p>'+msg+'</p><ul class="recap">'+Q.map((it,n)=>'<li class="'+(answers[n]?'':'k')+'">'+(n+1)+'. '+(answers[n]?'Réussie':'À revoir')+' : '+esc(it.o[it.a])+'</li>').join('')+'</ul><div class="actions" style="justify-content:center"><button class="btn alt" id="again">Recommencer</button></div></div>';
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;answers=[];show()});
+}
+show();
+}
+</script>
+</body>
+</html>
