@@ -59,7 +59,7 @@ footer a{color:var(--blue)}
 <div class="wrap">
   <header>
     <h1>QCM · Le licenciement pour motif économique</h1>
-    <p>Bloc 3 · Séance 6 · 20 questions, une seule bonne réponse par question.</p>
+    <p>Bloc 3 · Séance 6 · 22 questions, une seule bonne réponse par question.</p>
   </header>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
   <div class="meta"><span id="count"></span><span id="pts"></span></div>
@@ -88,7 +88,9 @@ const Q=[
  {"q": "Dans une entreprise de moins de 1 000 salariés, l'employeur propose au salarié :", "o": ["un CDD de remplacement", "une rupture conventionnelle obligatoire", "le contrat de sécurisation professionnelle (CSP)"], "a": 2, "e": "Art. L1233-66 et Service-public (F13819) : CSP dans les entreprises de moins de 1 000 salariés ou en redressement ou liquidation judiciaire."},
  {"q": "Le salarié dispose pour accepter ou refuser le CSP d'un délai de :", "o": ["7 jours ouvrables", "21 jours calendaires", "1 mois"], "a": 1, "e": "Service-public (F13819) : 21 jours calendaires à compter du lendemain de la remise du document d'information."},
  {"q": "Le salarié accepte le CSP. Son contrat :", "o": ["est rompu d'un commun accord, sans préavis", "continue avec un préavis de 2 mois", "devient un CDD"], "a": 0, "e": "Art. L1233-67 : la rupture ne comporte ni préavis ni indemnité compensatrice de préavis ; Service-public (F13819) : rupture d'un commun accord."},
- {"q": "La priorité de réembauche dure :", "o": ["3 mois sans démarche", "5 ans", "1 an à compter de la rupture, si le salarié la demande"], "a": 2, "e": "Art. L1233-45 : 1 an à compter de la date de rupture du contrat, si le salarié en fait la demande au cours de ce délai."}
+ {"q": "La priorité de réembauche dure :", "o": ["3 mois sans démarche", "5 ans", "1 an à compter de la rupture, si le salarié la demande"], "a": 2, "e": "Art. L1233-45 : 1 an à compter de la date de rupture du contrat, si le salarié en fait la demande au cours de ce délai."},
+ {"q": "2 à 9 licenciements sur 30 jours, entreprise avec CSE : le CSE rend son avis :", "o": ["dans un délai maximum d'1 mois après la 1re réunion", "dans les 8 jours suivant l'envoi des lettres", "il n'a pas à être consulté"], "a": 0, "e": "Art. L1233-8 et Service-public (F33006) : le CSE est convoqué au moins 3 jours avant et rend son avis dans un délai maximum d'1 mois à compter de la première réunion."},
+ {"q": "10 licenciements ou plus dans une entreprise de moins de 50 salariés : les lettres partent au plus tôt :", "o": ["7 jours ouvrables après l'entretien", "30 jours après la notification du projet à la DREETS", "après l'homologation d'un PSE"], "a": 1, "e": "Art. L1233-39 et Service-public (F33006) : la lettre est envoyée après un délai de 30 jours suivant la notification du projet de licenciement à la DREETS."}
 ];
 const L=["A","B","C"];
 const stage=document.getElementById('stage'),prog=document.getElementById('prog'),count=document.getElementById('count'),pts=document.getElementById('pts');
